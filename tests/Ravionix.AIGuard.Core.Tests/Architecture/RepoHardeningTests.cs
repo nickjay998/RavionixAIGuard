@@ -228,7 +228,6 @@ public sealed partial class RepoHardeningTests
         security.ShouldContain("**free, open-source project by Nick J.**");
         security.ShouldContain("https://ravionix.com/legal/responsible-disclosure");
         security.ShouldContain("## What happens next");
-        security.ShouldContain("## Safe harbour");
         security.ShouldContain("## Out of scope");
         security.ShouldContain("latest beta");
         File.ReadAllText(Repo.At("README.md")).ShouldContain("[SECURITY.md](SECURITY.md)");

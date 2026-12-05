@@ -1,0 +1,4 @@
+# Fake test values in the first public commit (c03c62e), not real secrets. The same lines carry an inline
+# "gitleaks:allow" from the next commit on, so only this historical commit needs listing here.
+c03c62ea7cd89acc15f725a0669740fa3c3ba48f:tests/Ravionix.AIGuard.Core.Tests/Views/PermissionPagesTests.cs:generic-api-key:150
+c03c62ea7cd89acc15f725a0669740fa3c3ba48f:tests/Ravionix.AIGuard.Core.Tests/Secrets/SecretDetectorTests.cs:private-key:131

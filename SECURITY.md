@@ -26,12 +26,6 @@ future release. Please allow a reasonable period for a fix before any public dis
 
 AI Guard is in preview. Only the **latest beta release** receives security fixes; please update before reporting.
 
-## Safe harbour
-
-We will not pursue legal action for good-faith research that respects this policy: no violation of anyone's privacy, no
-destruction of data, no degradation of anyone's service, and access only to the data needed to show the problem. If
-you're unsure whether something is in bounds, ask us first at the same address.
-
 ## Out of scope
 
 From the full policy:

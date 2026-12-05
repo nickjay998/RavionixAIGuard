@@ -147,7 +147,7 @@ public sealed class PermissionPagesTests : IDisposable
     {
         var fakes = new FakeSecrets(11);
         var known = new[] { fakes.Anthropic(), fakes.OpenAi(), fakes.GitHub(), fakes.Aws(), fakes.Slack(), fakes.Stripe(), fakes.StripeTest(), fakes.Npm() };
-        var shaped = new[] { "Zx9Qk2Lm7Pw4Rt8Yv3Bn6Hj1", "Pa55w0rdSuperSecret99", "Tk7Hq2Wm9Lp4Xz8Vn3Rb6Yc1" };
+        var shaped = new[] { "Zx9Qk2Lm7Pw4Rt8Yv3Bn6Hj1", "Pa55w0rdSuperSecret99", "Tk7Hq2Wm9Lp4Xz8Vn3Rb6Yc1" }; // gitleaks:allow (fake test values)
         var allows = known.Select((k, i) => $"Bash(curl -H 'Authorization: Bearer {k}' https://api.example.com/{i})")
             .Append($"Bash(curl -H 'AccessKey: {shaped[0]}' https://api.bunny.net/pullzone)")
             .Append($"Bash(psql postgres://admin:{shaped[1]}@db.example.com/app)")

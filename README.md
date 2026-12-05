@@ -24,7 +24,7 @@ Principles 4 and 6 are enforced at build time (`BannedSymbols.txt`) and by archi
 ## Security
 
 Report vulnerabilities privately to **security@ravionix.com**, not in a public issue. See
-[SECURITY.md](SECURITY.md) for what to include, safe harbour for good-faith research, and what is out of scope.
+[SECURITY.md](SECURITY.md) for what to include and what is out of scope.
 
 ## Layout
 

@@ -10,7 +10,7 @@ A local-only Windows app that finds the AI agents on a PC, reads what they are a
 
 Pitch: **"See what your AI agents can do, and what they're doing."**
 
-## Promises (hard requirements)
+## Design principles (hard requirements)
 1. Never reads AI conversation content or prompts/history. Only config, permissions, add-ons and (later) actions.
 2. Never displays or logs a full secret. Mask it (prefix + last 4) and never write the full value anywhere.
 3. Never changes a setting without your OK. Every fix shows you the change first and can be undone.

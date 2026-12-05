@@ -128,7 +128,7 @@ public sealed class SecretDetectorTests
 
         var hit = _detector.Scan(pem).Single(h => h.RuleId == "private-key");
 
-        hit.Masked.ShouldStartWith("-----BEGIN RSA PRIVATE KEY-----");
+        hit.Masked.ShouldStartWith("-----BEGIN RSA PRIVATE KEY-----"); // gitleaks:allow (fake test value)
         hit.Masked.ShouldNotContain(body[..20]);
     }
 
