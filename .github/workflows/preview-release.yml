@@ -1,0 +1,90 @@
+# Free preview release: an UNSIGNED portable zip, published as a GitHub pre-release.
+#
+# Runs only by hand (workflow_dispatch) from main. It runs the full test suite, builds the zip with
+# build/portable/package-zip.ps1, records build provenance (anyone can check it with `gh attestation verify`), and
+# publishes the zip and its SHA-256 as a pre-release. Nothing is signed: the signed MSIX is the separate, disabled
+# release.yml (docs/signing.md).
+#
+# Actions are pinned to full commit SHAs (the version in the comment). The workflow token is the only credential.
+
+name: preview-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Preview version (for example 0.1.0)"
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: preview-release
+  cancel-in-progress: false
+
+jobs:
+  build-attest-publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Check the version
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ($env:VERSION -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') { throw "Version must look like 0.1.0" }
+
+      - name: Restore
+        run: dotnet restore --locked-mode
+
+      - name: Build
+        run: dotnet build --no-restore -c Release
+
+      - name: Test
+        run: dotnet test --no-build -c Release
+
+      - name: Package (portable zip, unsigned)
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: ./build/portable/package-zip.ps1 -Version $env:VERSION -Out artifacts
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: artifacts/*-preview.zip
+
+      - name: Publish the pre-release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          $zip = Get-Item "artifacts/RavionixAIGuard-$env:VERSION-win-x64-preview.zip"
+          $sum = Get-Content "$($zip.FullName).sha256" -Raw
+          $notes = @"
+          Free preview build of Ravionix AI Guard. Portable: unzip it and run ``Ravionix.AIGuard.Desktop.exe``, or ``cli\aiguard.exe scan`` from a terminal.
+
+          **This build is not code-signed yet**, so Windows SmartScreen may warn on first run, and AI Guard's Protection page calls it a developer build.
+
+          **Check your download is genuine** (built from this repo by GitHub Actions):
+
+          ``````
+          gh attestation verify $($zip.Name) --repo $env:GITHUB_REPOSITORY
+          ``````
+
+          SHA-256: ``$($sum.Split(' ')[0])``
+
+          Only download AI Guard from this repo's Releases or ravionix.com.
+          "@
+          gh release create "v$env:VERSION" $zip.FullName "$($zip.FullName).sha256" --prerelease --target $env:GITHUB_SHA --title "AI Guard $env:VERSION (preview)" --notes $notes

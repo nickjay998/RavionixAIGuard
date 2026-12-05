@@ -63,6 +63,27 @@ public sealed partial class RepoHardeningTests
         release.ShouldNotContain("client-secret");
     }
 
+    /// <summary>The free preview release: by hand only, from main, tested first, attested, and unsigned (no signing step).</summary>
+    [Fact]
+    public void ThePreviewReleaseRunsOnlyByHandFromMainAndIsAttested()
+    {
+        var preview = Workflow("preview-release.yml");
+        var on = preview[preview.IndexOf("\non:", StringComparison.Ordinal)..preview.IndexOf("\npermissions:", StringComparison.Ordinal)];
+
+        on.ShouldContain("workflow_dispatch:");
+        on.ShouldNotContain("push:");
+        on.ShouldNotContain("pull_request");
+        on.ShouldNotContain("schedule");
+        preview.ShouldContain("\npermissions: {}\n", customMessage: "nothing by default");
+        preview.ShouldContain("if: github.ref == 'refs/heads/main'");
+        preview.ShouldContain("run: dotnet test --no-build -c Release");
+        preview.ShouldContain("actions/attest-build-provenance@");
+        preview.ShouldContain("--prerelease");
+        preview.ShouldNotContain("sign.ps1");
+        preview.ShouldNotContain("environment: release");
+        File.ReadAllText(Repo.At("NOTICE")).ShouldContain("Copyright 2026 Nick J.");
+    }
+
     [Fact]
     public void NoWorkflowHoldsASecretValue()
     {

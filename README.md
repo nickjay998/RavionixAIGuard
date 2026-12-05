@@ -181,7 +181,21 @@ Requires the .NET SDK pinned in `global.json`.
 Contributions are welcome: new checks, support for more AI agents, fixes and tests. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
+## Download
+
+Preview builds are on the [Releases](../../releases) page: a portable zip, not code-signed yet. Each release lists
+its SHA-256, and you can check that a download was built from this repo by GitHub Actions:
+
+```
+gh attestation verify RavionixAIGuard-<version>-win-x64-preview.zip --repo nickjay998/RavionixAIGuard
+```
+
+## Name and logo
+
+You're welcome to fork AI Guard and build on it. The RAVIONIX name and logo aren't covered by the license, so if you
+share a modified version, please give it a different name, so nobody mistakes it for an official build.
+
 ## License
 
 [Apache License 2.0](LICENSE). Third-party material is listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-AI Guard is provided as-is, without warranty; see the license for details.
+Copyright 2026 Nick J.; see [NOTICE](NOTICE). AI Guard is provided as-is, without warranty; see the license for details.
