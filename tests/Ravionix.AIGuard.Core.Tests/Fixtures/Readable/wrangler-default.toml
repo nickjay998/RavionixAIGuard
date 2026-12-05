@@ -1,0 +1,4 @@
+oauth_token = "__FAKE_TOKEN__"
+expiration_time = "2026-01-01T00:00:00.000Z"
+refresh_token = "__FAKE_TOKEN__"
+scopes = [ "account:read" ]

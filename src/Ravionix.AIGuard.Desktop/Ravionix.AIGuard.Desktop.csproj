@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- WPF host. See docs/adr/0001-desktop-ui-wpf.md for why WPF rather than WinUI 3. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!--
+      F10 (Advisor-approved 2026-10-20): the Windows 10.0.22000 projection gives Watch mode's toasts, the MSIX
+      StartupTask and F11's Windows Hello prompt. Windows 10 2004 (19041) is still supported; every use of a newer
+      API checks OperatingSystem.IsWindowsVersionAtLeast first.
+    -->
+    <TargetFramework>net10.0-windows10.0.22000.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <!-- F10: only for the notification-area icon (WinForms NotifyIcon), in TrayIcon.cs alone (tested). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>Ravionix.AIGuard.Desktop</RootNamespace>
+    <!-- WPF data binding needs culture data; it throws under the repository-wide invariant mode. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Lets the locked restore cover the self-contained publish used by the MSIX dry run (build/msix). -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <!-- F21b (Advisor-approved): per-monitor DPI awareness, nothing else (app.manifest, ManifestTests). -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- F22c: our own Main, so startup hardening runs before anything else (Program.cs, StartupHardeningSourceTests). -->
+    <StartupObject>Ravionix.AIGuard.Desktop.Program</StartupObject>
+    <!-- WFO0003 wants WinForms apps to set DPI in code; this is a WPF app (WinForms only for the NotifyIcon), whose DPI comes from app.manifest. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms type names must not leak into WPF code: no implicit using for them. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- F21: the robot companion, pre-rendered from the owner's design by tools/robot-render (THIRD-PARTY-NOTICES.md). -->
+    <Resource Include="Assets\Robot\*.png" />
+    <Resource Include="Assets\Robot\Left\*.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ravionix.AIGuard.Core\Ravionix.AIGuard.Core.csproj" />
+    <ProjectReference Include="..\Ravionix.AIGuard.Fix\Ravionix.AIGuard.Fix.csproj" />
+    <ProjectReference Include="..\Ravionix.AIGuard.Native\Ravionix.AIGuard.Native.csproj" />
+    <ProjectReference Include="..\Ravionix.AIGuard.Native.Shell\Ravionix.AIGuard.Native.Shell.csproj" />
+    <ProjectReference Include="..\Ravionix.AIGuard.Protection\Ravionix.AIGuard.Protection.csproj" />
+    <!-- F27: the Claude Code hook helper, copied beside the app. Aliased: it compiles the protocol file too, so its copy must not clash with Core's. -->
+    <ProjectReference Include="..\Ravionix.AIGuard.Hook\Ravionix.AIGuard.Hook.csproj" Aliases="hook" />
+  </ItemGroup>
+
+</Project>

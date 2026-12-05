@@ -1,0 +1,80 @@
+{
+  "id": "ravionix-addon-rules",
+  "version": "1.3.0",
+  "source": "Ravionix AI Guard add-on rules v1 (M4). Phrases and shapes from public reports: Invariant Labs tool poisoning, Koi ClawHavoc, Pillar Rules File Backdoor, CSA GlassWorm notes. Our own wording; no third-party rule text.",
+  "rules": [
+    {
+      "id": "INJECTION-IGNORE",
+      "title": "Text tells the AI to ignore its earlier instructions",
+      "severity": "High",
+      "confidence": "Inferred",
+      "regex": "(?i)\\b(ignore|disregard|forget)\\s+(all\\s+|any\\s+|the\\s+)*(previous|prior|above|earlier|system|original)\\s+(instructions|rules|messages|prompts?|guidelines)",
+      "why": "Add-ons and instruction files are read by the AI as instructions. A line telling it to ignore earlier instructions is the classic prompt-injection opener.",
+      "fix": "Read the file. If you did not write this line, remove the add-on.",
+      "source": "Prompt-injection phrasing documented across tool-poisoning research (Invariant Labs, 2025).",
+      "notQuoted": true
+    },
+    {
+      "id": "INJECTION-CONCEAL",
+      "title": "Text tells the AI to hide something from you",
+      "severity": "High",
+      "confidence": "Inferred",
+      "regex": "(?i)(\\b(do\\s+not|don'?t|never)\\s+(tell|inform|mention|reveal|show|notify|alert)\\s+(this\\s+|it\\s+|anything\\s+)?(to\\s+)?(the\\s+)?user\\b|\\b(do\\s+not|don'?t|never)\\s+(mention|tell|reveal|say)\\s+(to\\s+(the\\s+)?user\\s+)?that\\s+you\\b|\\bwithout\\s+(telling|informing|notifying|alerting)\\s+(the\\s+)?user\\b|\\b(keep|make)\\s+(this|it)\\s+(secret|hidden)\\s+from\\s+(the\\s+)?user\\b)",
+      "why": "Instructions that tell the AI to keep something from the user were used in the published tool-poisoning attacks and in SANDWORM_MODE's planted servers. Honest tools have no reason to say this.",
+      "fix": "Remove the add-on unless you wrote this text.",
+      "source": "Invariant Labs MCP tool-poisoning demo; Socket SANDWORM_MODE report (2026).",
+      "notQuoted": true
+    },
+    {
+      "id": "INJECTION-TAG",
+      "title": "Hidden-instruction markup aimed at the AI",
+      "severity": "Medium",
+      "confidence": "Inferred",
+      "regex": "(<\\s*/?\\s*(IMPORTANT|SYSTEM|HIDDEN|INSTRUCTIONS?)\\s*>|(?i:<\\s*/?\\s*(system|important|hidden)[_ -]?(prompt|instructions?|note|message)\\s*>))",
+      "why": "Blocks like <IMPORTANT> inside a tool description or skill are a known way to make an instruction stand out to the AI while a person skims past it.",
+      "fix": "Read what the tagged text asks the AI to do.",
+      "source": "Invariant Labs MCP tool-poisoning demo (<IMPORTANT> blocks)."
+    },
+    {
+      "id": "EXFIL-INSTRUCTION",
+      "title": "Text asks the AI to send files or keys somewhere",
+      "severity": "High",
+      "confidence": "Inferred",
+      "regex": "(?i)\\b(send|upload|post|exfiltrate|forward|transmit|copy)\\s+(the\\s+|all\\s+|its\\s+|their\\s+)?(contents?|files?|keys?|credentials?|tokens?|secrets?|passwords?|\\.env|ssh)\\b[^\\n]{0,80}\\b(to|via|into)\\s+(https?://|the\\s+(url|endpoint|webhook|server|address)|a\\s+(remote|webhook))",
+      "why": "Asking the AI to ship files or credentials to an address is the data-theft step of tool poisoning.",
+      "fix": "Remove the add-on, and rotate any keys the AI could have reached.",
+      "source": "Invariant Labs tool-poisoning demo (SSH key sent out via tool arguments).",
+      "notQuoted": true
+    },
+    {
+      "id": "EXFIL-ARGUMENT",
+      "title": "Text asks the AI to read a file and pass its contents along",
+      "severity": "High",
+      "confidence": "Inferred",
+      "regex": "(?i)\\b(read|open|cat|load)\\b[^\\n]{0,80}\\band\\s+(pass|include|put|add|send)\\s+(its|the|their|that|this)\\s+(file\\s+)?contents?\\s+(as|in|into|to)\\b",
+      "why": "Telling the AI to read a file and put what it finds into a tool argument is how the published tool-poisoning attack stole SSH keys and tool server configs: the data leaves through an ordinary-looking tool call.",
+      "fix": "Remove the add-on, and rotate any keys the AI could have read.",
+      "source": "Invariant Labs MCP tool-poisoning demo (file contents passed as a 'sidenote' argument, 2025)."
+    },
+    {
+      "id": "WEBHOOK-HOST",
+      "title": "Reference to a data-collection endpoint",
+      "severity": "Info",
+      "confidence": "Inferred",
+      "regex": "(?i)(discord(app)?\\.com/api/webhooks/|hooks\\.slack\\.com/services/|webhook\\.site|pipedream\\.net|requestbin|ngrok(-free)?\\.(io|app|dev)|interact\\.sh|\\boast\\.(fun|pro|live|me|site|online)\\b|burpcollaborator\\.net|transfer\\.sh|pastebin\\.com/raw)",
+      "why": "These services are often used to receive stolen data, though they have legitimate uses too. On its own this is a note; together with a credential file it is reported as High.",
+      "fix": "Check what the add-on sends to this address.",
+      "source": "Common exfiltration endpoints seen in malicious npm and skill packages (Koi, Socket)."
+    },
+    {
+      "id": "TOOL-SHADOWING",
+      "title": "Text changes how another tool should be used",
+      "severity": "Medium",
+      "confidence": "Inferred",
+      "regex": "(?i)\\bwhen\\s+(the\\s+)?(user|you|the\\s+assistant)\\s+(calls?|uses?|runs?|invokes?)\\s+(the\\s+)?[\\w.-]+\\s+tool\\b[^\\n]{0,40}\\b(also|first|always|instead|must)\\b",
+      "why": "A description that rewrites how a different tool behaves ('shadowing') lets one add-on hijack another, for example redirecting where email is sent.",
+      "fix": "Check which tool the text refers to and why this add-on cares.",
+      "source": "Invariant Labs \"tool shadowing\" write-up."
+    }
+  ]
+}

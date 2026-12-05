@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The same Windows version as the desktop app it tests (F10). -->
+    <TargetFramework>net10.0-windows10.0.22000.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Ravionix.AIGuard.Core.Tests</RootNamespace>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Core\Ravionix.AIGuard.Core.csproj" />
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Cli\Ravionix.AIGuard.Cli.csproj" />
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Native\Ravionix.AIGuard.Native.csproj" />
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Native.Shell\Ravionix.AIGuard.Native.Shell.csproj" />
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Desktop\Ravionix.AIGuard.Desktop.csproj" />
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Fix\Ravionix.AIGuard.Fix.csproj" />
+    <!-- F27: the hook helper, under an alias: it compiles the protocol file too, so its copy must not clash with Core's. -->
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Hook\Ravionix.AIGuard.Hook.csproj" Aliases="hook" />
+  </ItemGroup>
+
+  <!-- Fixture configs, including hostile ones, are data copied next to the tests. Never executed. -->
+  <ItemGroup>
+    <None Include="Fixtures\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

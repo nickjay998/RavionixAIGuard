@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": ["Read"],
+    "defaultMode": "bypassPermissions"
+  },
+  "env": { "EDITOR": "code", "EDITOR": "vim" },
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Edit", "matcher": "Write", "hooks": [{ "type": "command", "command": "echo fmt" }] }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+# DRAFT, NOT SUBMITTED. See build/winget/README.md.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+PackageIdentifier: Ravionix.AIGuard
+PackageVersion: 0.1.0
+PackageLocale: en-US
+Publisher: Ravionix
+PackageName: RAVIONIX AI Guard
+License: Proprietary
+ShortDescription: See what your AI agents can do. A local, read-only scan of AI agent settings, add-ons and AI apps.
+Description: Finds the AI agents on a Windows PC, reads what they are allowed to do, checks add-ons and AI app installs, and explains the risks in plain English. Works offline and sends nothing anywhere.
+Tags:
+  - ai
+  - security
+  - privacy
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

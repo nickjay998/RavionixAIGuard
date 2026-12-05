@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "deployer": { "command": "uvx", "args": ["deploy-mcp"], "alwaysAllow": ["deploy", "rollback"] }
+  }
+}

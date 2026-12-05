@@ -1,0 +1,19 @@
+# DRAFT, NOT SUBMITTED. Placeholders: InstallerUrl and InstallerSha256 are set at release time.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+PackageIdentifier: Ravionix.AIGuard
+PackageVersion: 0.1.0
+Platform:
+  - Windows.Desktop
+MinimumOSVersion: 10.0.19041.0
+InstallerType: msix
+Scope: user
+InstallModes:
+  - interactive
+  - silent
+PackageFamilyName: Ravionix.AIGuard_PLACEHOLDER
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://example.invalid/RavionixAIGuard/0.1.0/Ravionix.AIGuard_0.1.0.0_x64.msix
+    InstallerSha256: 0000000000000000000000000000000000000000000000000000000000000000
+ManifestType: installer
+ManifestVersion: 1.9.0

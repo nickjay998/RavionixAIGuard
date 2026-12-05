@@ -1,0 +1,11 @@
+# Extends the default gitleaks rules. Test fixtures deliberately contain fake keys shaped like real
+# ones (the M3 secrets check must find them), so the fixture folder alone is allow-listed. Real
+# secrets must never be added there; fixture keys use obviously fake bodies (EXAMPLE, 0000...).
+[extend]
+useDefault = true
+
+# The secret rule pack is itself a list of key patterns (and a gitleaks commit hash), so it matches
+# its own rules. It holds no secrets.
+[allowlist]
+description = "Fake keys in scanner test fixtures; the secret rule pack's own patterns"
+paths = ['''tests/.*/Fixtures/.*''', '''src/Ravionix\.AIGuard\.Core/Secrets/gitleaks-rules\.json''']

@@ -1,0 +1,8 @@
+{
+  "permissions": { "allow": "Bash", "deny": [1, 2, {"x": true}], "defaultMode": 7 },
+  "hooks": { "PreToolUse": { "not": "a list" }, "Stop": [ 5, { "hooks": "no" } ] },
+  "env": ["not", "an", "object"],
+  "disableAllHooks": "yes",
+  "someFutureSetting": { "deep": true },
+  "anotherNewKey": 1
+}

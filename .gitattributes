@@ -1,0 +1,3 @@
+# Git never converts line endings: what CI builds is byte-for-byte what was reviewed. Parsers
+# normalise line endings themselves, and fixture tests prove LF, CRLF and mixed input behave the same.
+* -text

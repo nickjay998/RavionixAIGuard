@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Build-time only: restores the Windows SDK build tools (MakeAppx) from NuGet so the unsigned MSIX dry
+    run works the same on a developer PC and in CI without installing the Windows SDK. Not shipped, not
+    part of the solution build. Restored in locked mode like every project (packages.lock.json).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" ExcludeAssets="all" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.ArtifactSigning.Client" ExcludeAssets="all" />
+  </ItemGroup>
+
+</Project>

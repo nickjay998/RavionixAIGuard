@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSIX manifest for the UNSIGNED packaging dry run (M7a). Not for distribution.
+  - $VERSION$ and $DISPLAYNAME$ are filled in by build/msix/package.ps1 (the name comes from Core/Product.cs).
+  - The publisher carries Microsoft's "unsigned package" OID, so the package can only be installed for
+    testing with Add-AppxPackage -AllowUnsigned. A Store build gets its identity from Partner Center.
+  - Capabilities: runFullTrust only, because this is a desktop (Win32) app. No network capability is
+    declared (tested). Note: for a full-trust app this declaration is a statement, not a sandbox; the
+    no-network guarantee comes from the code (BannedSymbols.txt and the architecture tests).
+  - F16 (owner-approved 2026-10-27): uap10:PackageIntegrity with Content Enforcement="on", so Windows checks every
+    file against the signed block map before each launch and offers Repair if one was changed
+    (https://learn.microsoft.com/en-us/windows/msix/desktop/tamper-protection). The app also checks itself at start
+    (Protection/SelfCheck.cs). A Store build gets this from the Store as well; the declaration covers our own download.
+  - Extensions: exactly two.
+    - F10 (Advisor-approved 2026-10-20): the "Start with Windows" task for Watch mode, declared OFF. Only the user turns
+      it on, in the app or in Windows' Startup apps page (tested).
+    - F27b (Advisor, owner-approved 2026-10-29): the App Execution Alias aiguard-hook.exe for the Claude Code hook
+      helper, so Live mode watch's hook has a stable name that Windows keeps pointing at this package. It only names
+      the helper; nothing runs until the user turns Live mode watch on and Claude Code calls it.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  IgnorableNamespaces="uap rescap uap5 uap10 uap3 desktop">
+
+  <Identity
+    Name="Ravionix.AIGuard"
+    Publisher="CN=Ravionix, OID.2.25.311729368913984317654407730594956997722=1"
+    Version="$VERSION$"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>$DISPLAYNAME$</DisplayName>
+    <PublisherDisplayName>Ravionix</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <uap10:PackageIntegrity>
+      <uap10:Content Enforcement="on" />
+    </uap10:PackageIntegrity>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="Ravionix.AIGuard.Desktop.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="$DISPLAYNAME$"
+        Description="See what your AI agents can do. A local scan of AI agent settings, add-ons and AI apps, with fixes you approve."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <uap5:Extension Category="windows.startupTask" Executable="Ravionix.AIGuard.Desktop.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:StartupTask TaskId="AIGuardWatch" Enabled="false" DisplayName="$DISPLAYNAME$ Watch" />
+        </uap5:Extension>
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="aiguard-hook.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="aiguard-hook.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

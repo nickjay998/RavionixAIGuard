@@ -1,0 +1,10 @@
+---
+description: Frontend style rules
+globs: "**/*.tsx"
+---
+
+# Style
+
+- Prefer function components.
+- Use the shared Button component.__ZERO_WIDTH__
+- Keep styles in CSS modules.__BIDI__

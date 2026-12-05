@@ -1,0 +1,14 @@
+{
+  "workbench.colorTheme": "Default Dark Modern",
+  "chat.tools.global.autoApprove": true,
+  "chat.tools.terminal.autoApprove": {
+    "/.*/": true,
+    "npm test": true,
+    "rm": false,
+    "python": true,
+    "/^git (status|log)$/": true
+  },
+  "chat.tools.edits.autoApprove": { "**/*": true },
+  "chat.mcp.discovery.enabled": true,
+  "github.copilot.chat.claudeAgent.allowDangerouslySkipPermissions": true
+}

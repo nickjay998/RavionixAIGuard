@@ -1,0 +1,11 @@
+is_global = true
+
+# Core runs invariant in tests and the CLI but with full culture data inside the desktop app (WPF
+# needs it). Every string comparison, case change and search in Core must state its culture so the
+# result is the same in both: Ordinal, OrdinalIgnoreCase or *Invariant. Advisor follow-up, M6c.
+dotnet_diagnostic.CA1307.severity = error
+dotnet_diagnostic.CA1309.severity = error
+dotnet_diagnostic.CA1310.severity = error
+dotnet_diagnostic.CA1311.severity = error
+dotnet_diagnostic.CA1304.severity = error
+dotnet_diagnostic.CA1305.severity = error

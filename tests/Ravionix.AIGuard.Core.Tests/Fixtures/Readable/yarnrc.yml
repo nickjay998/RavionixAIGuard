@@ -1,0 +1,5 @@
+npmRegistryServer: "https://registry.example.invalid"
+npmAuthToken: "__FAKE_TOKEN__"
+npmScopes:
+  fake:
+    npmAuthToken: "${YARN_TOKEN}"

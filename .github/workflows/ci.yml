@@ -1,0 +1,141 @@
+# Ravionix AI Guard CI.
+#
+# Actions are pinned to full commit SHAs (same pins as RavionixGuard's ci.yml at 5f26251), so a moved
+# tag cannot change what runs. The token is read-only; nothing here publishes or signs.
+
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore --locked-mode
+
+      # Warnings are errors. A failure here can be a banned API, which for this product usually means
+      # a broken promise (network code, process launch), not a style nit.
+      - name: Build
+        run: dotnet build --no-restore -c Release
+
+      - name: Check for vulnerable packages
+        shell: pwsh
+        run: |
+          $output = dotnet list RavionixAIGuard.slnx package --vulnerable --include-transitive 2>&1 | Out-String
+          Write-Host $output
+          if ($LASTEXITCODE -ne 0) { throw "dotnet list package --vulnerable failed with exit code $LASTEXITCODE" }
+          if ($output -match 'has the following vulnerable packages') { throw 'Vulnerable packages found' }
+
+      - name: Verify formatting
+        run: dotnet format --verify-no-changes --no-restore
+
+      - name: Test
+        run: dotnet test --no-build -c Release --collect:"XPlat Code Coverage" --results-directory ./coverage --blame-crash --blame-hang-timeout 10m
+
+      # The solution run above includes the culture suite under tr-TR (its default); run it under en-US too.
+      - name: Test (Core suite with culture data, en-US)
+        run: dotnet test tests/Ravionix.AIGuard.Core.Tests.Culture --no-build -c Release -e AIGUARD_TEST_CULTURE=en-US
+
+      # Packaging dry run (M7a): unsigned, kept as a build artifact only. Nothing is signed or published.
+      - name: Package (unsigned MSIX dry run)
+        shell: pwsh
+        run: ./build/msix/package.ps1 -Version "0.1.0.${{ github.run_number }}" -Out artifacts
+
+      - name: Check the built package declares no network capability
+        shell: pwsh
+        run: |
+          $env:AIGUARD_MSIX = (Get-Item artifacts/*.msix).FullName
+          dotnet test tests/Ravionix.AIGuard.Core.Tests --no-build -c Release --filter "FullyQualifiedName~PackageManifestTests"
+          if ($LASTEXITCODE -ne 0) { throw "package manifest check failed" }
+
+      - name: Upload unsigned package
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: msix-unsigned-dry-run
+          path: artifacts/*.msix
+
+      # F22a: a CycloneDX SBOM of what ships (the desktop app and its project references; test and dev-only
+      # packages left out). The tool comes from the repository's tool manifest (.config/dotnet-tools.json), pinned.
+      - name: SBOM (CycloneDX)
+        shell: pwsh
+        run: |
+          dotnet tool restore
+          if ($LASTEXITCODE -ne 0) { throw "dotnet tool restore failed ($LASTEXITCODE)" }
+          dotnet tool run dotnet-CycloneDX src/Ravionix.AIGuard.Desktop/Ravionix.AIGuard.Desktop.csproj -o artifacts/sbom -fn ravionix-aiguard.cdx.json -F Json -t -ed
+          if ($LASTEXITCODE -ne 0) { throw "SBOM generation failed ($LASTEXITCODE)" }
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: sbom-cyclonedx
+          path: artifacts/sbom/ravionix-aiguard.cdx.json
+
+      - name: Publish coverage
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: coverage
+          path: ./coverage
+
+  # Full-history secret scan, every run, independent of push ranges.
+  #
+  # The gitleaks GitHub Action scans only the pushed range (<first>^..<last>). On the very first push
+  # the first commit is the root, "<root>^" does not exist, and the action fails without scanning
+  # anything (run 37859652334: "unknown revision", ~0 bytes scanned). So the CLI is run directly over
+  # every commit instead. The binary is a pinned release whose SHA-256 is checked before it runs; the
+  # expected value comes from gitleaks_8.30.1_checksums.txt in the v8.30.1 release.
+  #
+  # Fixture "secrets" in tests are fake and allow-listed in .gitleaks.toml (tests/*/Fixtures only).
+  secret-scan:
+    # Pinned: ubuntu-latest moves to Ubuntu 26 from 2026-10-19 (actions/runner-images#14748). Move on
+    # purpose after checking the pinned gitleaks install still works there, not by surprise.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Download and verify gitleaks
+        run: |
+          set -euo pipefail
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+
+      # Every commit on every ref fetched. A finding fails the job; values are redacted in the log.
+      - name: Scan full history
+        run: gitleaks git --config .gitleaks.toml --redact --exit-code 1 --verbose --log-opts="--all" .
+
+      # "gitleaks git" reads commit patches, and a merge commit has none, so a file that first appears
+      # in a merge (docs/build-status.json does) would be missed. Scan the checked-out tree as well.
+      - name: Scan checked-out files
+        run: gitleaks dir --config .gitleaks.toml --redact --exit-code 1 --verbose .

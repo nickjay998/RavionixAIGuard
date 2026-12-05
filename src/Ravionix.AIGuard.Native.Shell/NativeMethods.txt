@@ -1,0 +1,3 @@
+ILCreateFromPathW
+SHOpenFolderAndSelectItems
+ILFree

@@ -1,0 +1,67 @@
+<Window x:Class="Ravionix.AIGuard.Desktop.BatchFixDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Ravionix.AIGuard.Desktop.ViewModels"
+        Title="{Binding Title}" Width="680" Height="720" MinHeight="360"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize" ShowInTaskbar="False"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14"
+        Background="{DynamicResource Brush.Surface}" Foreground="{DynamicResource Brush.Text}"
+        AutomationProperties.Name="{Binding Title}">
+    <!--
+        F28: "Apply all the rest". Every remaining change, each with its file and its exact before and after, ticked unless
+        the user unticks it; one that can't be undone waits for the user's own tick, and says why. Cancel is the default and
+        the Escape answer. Apply asks Windows Hello next; only the ticked changes listed here are made, in this order.
+    -->
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <DockPanel Margin="30,26">
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Title}" Style="{StaticResource Text.Title}" FontSize="23" Margin="0,0,0,8" />
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Intro}" Style="{StaticResource Text.Body}" />
+
+        <StackPanel DockPanel.Dock="Bottom">
+            <Border Background="{DynamicResource Brush.InfoBack}" CornerRadius="10" Padding="14,12" Margin="0,18,0,0">
+                <TextBlock Text="Each change is made on its own and can be undone from History, unless its row says it can't. Applying asks you to confirm it's you."
+                           Style="{StaticResource Text.Body}" FontSize="13" Foreground="{DynamicResource Brush.InfoText}" />
+            </Border>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button x:Name="CancelButton" Style="{StaticResource Button.Secondary}" Content="_Cancel" IsCancel="True" IsDefault="True" MinHeight="44" Margin="0,0,10,0"
+                        AutomationProperties.Name="Cancel: change nothing" />
+                <Button Style="{StaticResource Button.Primary}" Content="_Apply the ticked changes" MinHeight="44" Click="OnApply"
+                        AutomationProperties.Name="Apply the ticked changes, after you confirm it's you" />
+            </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,16,0,0">
+            <ItemsControl ItemsSource="{Binding Rows}" Focusable="False" AutomationProperties.Name="Every change on the list">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:BatchFixRow">
+                        <Border BorderBrush="{DynamicResource Brush.Line}" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,10">
+                            <StackPanel>
+                                <CheckBox IsChecked="{Binding Apply}" AutomationProperties.Name="{Binding AutomationName}">
+                                    <TextBlock Text="{Binding Heading}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <TextBox Text="{Binding FilePath, Mode=OneWay}" Style="{StaticResource Box.Mono}" BorderThickness="0" Background="Transparent" Margin="26,4,0,0"
+                                         Foreground="{DynamicResource Brush.TextMuted}" AutomationProperties.Name="The settings file this change is in" />
+                                <TextBox Text="{Binding Change, Mode=OneWay}" Style="{StaticResource Box.Mono}" Margin="26,6,0,0" AutomationProperties.Name="The exact change" />
+                                <TextBlock Text="{Binding NoUndoText}" Style="{StaticResource Text.Body}" FontSize="13" FontWeight="SemiBold" Margin="26,8,0,0"
+                                           Visibility="{Binding CannotUndo, Converter={StaticResource ShowWhenTrue}}" />
+                                <CheckBox IsChecked="{Binding AlsoCopies}" Margin="26,8,0,0" AutomationProperties.Name="{Binding CopiesText}"
+                                          Visibility="{Binding HasCopies, Converter={StaticResource ShowWhenTrue}}">
+                                    <TextBlock Text="{Binding CopiesText}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <TextBox Text="{Binding CopiesChange, Mode=OneWay}" Style="{StaticResource Box.Mono}" Margin="26,6,0,0" AutomationProperties.Name="The exact change in each of the other places"
+                                         Visibility="{Binding HasCopies, Converter={StaticResource ShowWhenTrue}}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

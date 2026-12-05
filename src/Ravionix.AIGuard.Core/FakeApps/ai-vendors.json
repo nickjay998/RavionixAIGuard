@@ -1,0 +1,138 @@
+{
+  "id": "ravionix-ai-vendors",
+  "version": "1.0.0",
+  "source": "Ravionix AI Guard vendor list v1 (M5). Publishers are read from signed files and installed packages on the reference PC, never guessed. An entry without publishers has no verified signer yet: a valid signature from anyone is reported for review, never passed and never called fake.",
+  "vendors": [
+    {
+      "id": "anthropic-claude",
+      "brand": "Claude",
+      "agent": "ClaudeDesktop",
+      "names": ["Claude", "Claude Desktop", "Claude AI", "Claude Code", "Claude Setup", "Claude Installer", "Anthropic Claude"],
+      "keywords": ["claude", "anthropic"],
+      "exeNames": ["claude.exe", "Claude.exe"],
+      "publishers": [{ "cn": "Anthropic, PBC", "o": "Anthropic, PBC" }],
+      "msix": [{ "name": "Claude", "publisherId": "pzs8sxrjxfjjc" }],
+      "installPaths": ["%LOCALAPPDATA%\\AnthropicClaude", "%USERPROFILE%\\.local\\bin", "%ProgramFiles%\\WindowsApps"],
+      "publisherSource": "Authenticode signer of %USERPROFILE%\\.local\\bin\\claude.exe (Claude Code native install) and Publisher/PublisherId of the Claude MSIX package (Get-AppxPackage), reference PC, 2026-10-09.",
+      "downloadPage": "https://claude.ai/download"
+    },
+    {
+      "id": "microsoft-vscode",
+      "brand": "Visual Studio Code",
+      "agent": "VsCodeCopilot",
+      "names": ["Visual Studio Code", "VS Code", "VSCode", "Code", "Visual Studio Code (User)", "Visual Studio Code Insiders"],
+      "keywords": [],
+      "exeNames": ["Code.exe", "Code - Insiders.exe"],
+      "publishers": [{ "cn": "Microsoft Corporation", "o": "Microsoft Corporation" }],
+      "msix": [],
+      "installPaths": ["%LOCALAPPDATA%\\Programs\\Microsoft VS Code", "%LOCALAPPDATA%\\Programs\\Microsoft VS Code Insiders", "%ProgramFiles%\\Microsoft VS Code"],
+      "publisherSource": "Authenticode signer of %LOCALAPPDATA%\\Programs\\Microsoft VS Code\\Code.exe, reference PC, 2026-10-09.",
+      "downloadPage": "https://code.visualstudio.com/download"
+    },
+    {
+      "id": "microsoft-copilot",
+      "brand": "Copilot",
+      "agent": "CopilotCli",
+      "names": ["Copilot", "Microsoft Copilot", "GitHub Copilot"],
+      "keywords": ["copilot"],
+      "exeNames": [],
+      "publishers": [{ "cn": "Microsoft Corporation", "o": "Microsoft Corporation" }],
+      "msix": [{ "name": "Microsoft.Copilot", "publisherId": "8wekyb3d8bbwe" }],
+      "installPaths": ["%ProgramFiles%\\WindowsApps"],
+      "publisherSource": "Microsoft's Authenticode signer as read from Code.exe and msedge_proxy.exe; Microsoft's Store PublisherId as read from the Microsoft.WindowsNotepad package (same publisher subject), reference PC, 2026-10-09. The Copilot app itself is not installed there.",
+      "downloadPage": "https://apps.microsoft.com/detail/9nht9rb2f4hd"
+    },
+    {
+      "id": "openai-codex",
+      "brand": "Codex",
+      "agent": "Codex",
+      "names": ["Codex", "OpenAI Codex"],
+      "keywords": [],
+      "exeNames": [],
+      "publishers": [],
+      "msix": [{ "name": "OpenAI.Codex", "publisherId": "2p2nqsd0c76g0" }],
+      "installPaths": ["%ProgramFiles%\\WindowsApps"],
+      "publisherSource": "PublisherId of the OpenAI.Codex MSIX package (Get-AppxPackage), reference PC, 2026-10-09. The Store re-signs the package, so there is no OpenAI Authenticode subject to record.",
+      "downloadPage": "https://learn.chatgpt.com/codex/windows/windows-app"
+    },
+    {
+      "id": "openai-chatgpt",
+      "brand": "ChatGPT",
+      "agent": null,
+      "names": ["ChatGPT", "ChatGPT Desktop", "OpenAI ChatGPT"],
+      "keywords": ["chatgpt", "openai"],
+      "exeNames": ["ChatGPT.exe"],
+      "publishers": [],
+      "msix": [],
+      "installPaths": ["%ProgramFiles%\\WindowsApps"],
+      "publisherSource": "Not yet verified: no ChatGPT install on the reference PC. To be read from the Store package during beta.",
+      "downloadPage": "https://openai.com/chatgpt/download"
+    },
+    {
+      "id": "cursor",
+      "brand": "Cursor",
+      "agent": "Cursor",
+      "names": ["Cursor", "Cursor AI", "Cursor Setup"],
+      "keywords": [],
+      "exeNames": ["Cursor.exe"],
+      "publishers": [],
+      "msix": [],
+      "installPaths": ["%LOCALAPPDATA%\\Programs\\cursor", "%ProgramFiles%\\cursor"],
+      "publisherSource": "Not yet verified: Cursor is not installed on the reference PC.",
+      "downloadPage": "https://cursor.com/downloads"
+    },
+    {
+      "id": "windsurf",
+      "brand": "Windsurf",
+      "agent": "Windsurf",
+      "names": ["Windsurf", "Windsurf Setup"],
+      "keywords": ["windsurf"],
+      "exeNames": ["Windsurf.exe"],
+      "publishers": [],
+      "msix": [],
+      "installPaths": ["%LOCALAPPDATA%\\Programs\\Windsurf", "%ProgramFiles%\\Windsurf"],
+      "publisherSource": "Not yet verified: Windsurf is not installed on the reference PC.",
+      "downloadPage": "https://windsurf.com/download"
+    },
+    {
+      "id": "google-gemini",
+      "brand": "Gemini",
+      "agent": "GeminiCli",
+      "names": ["Gemini", "Google Gemini"],
+      "keywords": [],
+      "exeNames": [],
+      "publishers": [{ "cn": "Google LLC", "o": "Google LLC" }],
+      "msix": [],
+      "installPaths": [],
+      "publisherSource": "Google's Authenticode signer as read from chrome_proxy.exe, reference PC, 2026-10-09. Google ships no Gemini desktop program for Windows; Gemini shortcuts are normally Chrome web apps.",
+      "downloadPage": "https://gemini.google.com"
+    },
+    {
+      "id": "ravionix-aiguard",
+      "brand": "AI Guard",
+      "agent": null,
+      "names": ["Ravionix AI Guard", "RAVIONIX AI Guard", "Ravionix Guard", "RAVIONIX Guard", "Ravionix.AIGuard.Desktop"],
+      "keywords": ["ravionix"],
+      "exeNames": ["Ravionix.AIGuard.Desktop.exe", "aiguard.exe"],
+      "publishers": [],
+      "msix": [],
+      "installPaths": [],
+      "publisherSource": "F23: our own app. Only names with a Ravionix marker (or our exact exe name) claim it: \"AI Guard\" alone is a generic name other products use. Genuine copies are the running copy and the package family names in Protection.ExpectedPackage (OWNER ACTION, docs/signing.md); the project's Authenticode signer is added here once the signing certificate exists. Until then every other copy is reported (fails closed).",
+      "downloadPage": "https://ravionix.com"
+    }
+  ],
+  "browsers": [
+    {
+      "name": "Google Chrome",
+      "exeNames": ["chrome_proxy.exe", "chrome.exe"],
+      "publishers": [{ "cn": "Google LLC", "o": "Google LLC" }],
+      "publisherSource": "Authenticode signer of chrome_proxy.exe, reference PC, 2026-10-09."
+    },
+    {
+      "name": "Microsoft Edge",
+      "exeNames": ["msedge_proxy.exe", "msedge.exe"],
+      "publishers": [{ "cn": "Microsoft Corporation", "o": "Microsoft Corporation" }],
+      "publisherSource": "Authenticode signer of msedge_proxy.exe, reference PC, 2026-10-09."
+    }
+  ]
+}

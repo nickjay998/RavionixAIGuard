@@ -1,0 +1,22 @@
+name: Feature or new check
+description: Suggest a new check, a new agent to support, or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: If it's a new agent, link the vendor's docs for its config files.
+  - type: checkboxes
+    id: promises
+    attributes:
+      label: Promises
+      options:
+        - label: This keeps AI Guard's promises (no conversation content, no full secrets, no network, nothing changed without asking).
+          required: true

@@ -1,0 +1,99 @@
+<Window x:Class="Ravionix.AIGuard.Desktop.RobotWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:robot="clr-namespace:Ravionix.AIGuard.Desktop.Robot"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" WindowStartupLocation="Manual"
+        SizeToContent="Manual" Width="170" Height="160"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        AutomationProperties.Name="AI Guard robot">
+    <!--
+        F21b: the robot companion on the desktop, docked to a bottom corner above the taskbar. A layered, transparent
+        window: clicks pass through every transparent pixel, so only the robot itself and its bubble can be clicked.
+        Never takes focus; no taskbar button; owned by a hidden window, so it is not in Alt-Tab. A click opens AI Guard;
+        the right-click menu hides it, opens its settings or turns it off.
+        F21c: Watch's alerts as a bubble above the robot (the window grows upwards for it), with the buttons of the chosen
+        style; a polite live region reads each new one. In High Contrast the bubble uses system colours.
+    -->
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition x:Name="RobotRow" Height="160" />
+        </Grid.RowDefinitions>
+
+        <!-- The bubble pops out just above the robot's head, its tail pointing down at it (on the robot's side). -->
+        <Grid x:Name="Bubble" Grid.Row="0" Panel.ZIndex="1" Width="310" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="6,6,6,-40" Visibility="Collapsed"
+              KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle">
+            <Border x:Name="BubbleCard" Margin="0,0,0,9" Padding="12,10"
+                    Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.LineStrong}" BorderThickness="1"
+                    CornerRadius="{StaticResource Radius.Chip}" AutomationProperties.Name="{Binding Text, ElementName=BubbleSpoken}">
+                <StackPanel>
+                    <TextBlock x:Name="BubbleTitle" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Text}" />
+                    <TextBlock x:Name="BubbleText" Style="{StaticResource Text.Small}" TextWrapping="Wrap" Margin="0,3,0,0" />
+                    <!-- F21c.1: one row; the safer choice leads in the accent style, and the keyboard starts there. -->
+                    <ItemsControl x:Name="BubbleButtons" Focusable="False" Margin="0,8,0,0" AutomationProperties.Name="Answers">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="robot:RobotButton">
+                                <Button x:Name="Answer" Content="{Binding Label}" Style="{StaticResource Button.Secondary}" MinHeight="30" Padding="10,0" Margin="0,0,6,0"
+                                        Click="OnAnswer" AutomationProperties.Name="{Binding Label}" />
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Primary}" Value="True">
+                                        <Setter TargetName="Answer" Property="Style" Value="{StaticResource Button.Primary}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <!-- Read out politely when a new alert arrives (the whole bubble in one line). -->
+                    <TextBlock x:Name="BubbleSpoken" Height="1" Opacity="0" TextWrapping="Wrap" ClipToBounds="True"
+                               AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}" AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+            </Border>
+            <Path x:Name="BubbleTail" Data="M0,0 L18,0 L9,10 Z" Fill="{DynamicResource Brush.Surface}" Stroke="{DynamicResource Brush.LineStrong}" StrokeThickness="1"
+                  VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,34,0" />
+        </Grid>
+
+        <robot:RobotView x:Name="Robot" Grid.Row="1" Mood="{Binding RobotMood}" Cursor="Hand" ToolTip="AI Guard: click to open, right-click for options">
+            <robot:RobotView.RenderTransform>
+                <TranslateTransform x:Name="Hop" />
+            </robot:RobotView.RenderTransform>
+            <robot:RobotView.ContextMenu>
+                <ContextMenu x:Name="Menu" AutomationProperties.Name="Robot options">
+                    <!-- F28: a scan (the type chosen in AI Guard, Quick unless another was chosen), off while one runs. -->
+                    <MenuItem Command="{Binding ScanNowCommand}" AutomationProperties.Name="Scan now">
+                        <MenuItem.Style>
+                            <Style TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}">
+                                <Setter Property="Header" Value="_Scan now" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsScanning}" Value="True">
+                                        <Setter Property="Header" Value="Scanning…" />
+                                        <Setter Property="AutomationProperties.Name" Value="Scanning now" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </MenuItem.Style>
+                    </MenuItem>
+                    <MenuItem Header="_Open AI Guard" Click="OnOpen" AutomationProperties.Name="Open AI Guard" />
+                    <Separator />
+                    <MenuItem Header="Hide for 1 _hour" Click="OnHideHour" AutomationProperties.Name="Hide the robot for 1 hour" />
+                    <MenuItem Header="Hide until _tomorrow" Click="OnHideTomorrow" AutomationProperties.Name="Hide the robot until tomorrow morning" />
+                    <Separator />
+                    <MenuItem Header="Robot _settings…" Click="OnSettings" AutomationProperties.Name="Open the robot settings" />
+                    <MenuItem Header="Turn _off the desktop robot" Click="OnTurnOff" AutomationProperties.Name="Turn off the desktop robot" />
+                </ContextMenu>
+            </robot:RobotView.ContextMenu>
+        </robot:RobotView>
+    </Grid>
+</Window>

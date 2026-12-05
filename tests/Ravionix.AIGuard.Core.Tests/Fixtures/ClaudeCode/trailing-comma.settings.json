@@ -1,0 +1,6 @@
+{
+  // a comment Claude Code rejects
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+  },
+}

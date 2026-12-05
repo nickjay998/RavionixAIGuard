@@ -1,0 +1,16 @@
+bin/
+obj/
+TestResults/
+coverage/
+artifacts/
+*.user
+*.suo
+.vs/
+*.log
+
+# Scan reports can name real paths on the machine that produced them. They are never committed.
+reports/
+*.aiguard-report.html
+
+# F21: the robot renderer's packages (dev-time only; the frames it makes are committed)
+tools/robot-render/node_modules/

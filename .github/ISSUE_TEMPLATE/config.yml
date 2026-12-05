@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://ravionix.com/legal/responsible-disclosure
+    about: Please report vulnerabilities privately to security@ravionix.com, not in a public issue.

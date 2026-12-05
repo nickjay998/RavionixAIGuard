@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
+        "type": "Direct",
+        "requested": "[5.6.0, )",
+        "resolved": "5.6.0",
+        "contentHash": "Kcobt3pnOdO0A+6CKiMHZdTEluJpsfxiV20axtZdmfBQnDmiWTKPJADlgAfdTuKNAnVarrkJa0UEGwuOo91muw=="
+      },
+      "ravionix.aiguard.core": {
+        "type": "Project"
+      },
+      "ravionix.aiguard.native": {
+        "type": "Project",
+        "dependencies": {
+          "Ravionix.AIGuard.Core": "[0.1.0, )"
+        }
+      }
+    }
+  }
+}

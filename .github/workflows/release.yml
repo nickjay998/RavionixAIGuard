@@ -1,0 +1,74 @@
+# F22a: the release workflow, prepared but NOT enabled.
+#
+# Runs only by hand (workflow_dispatch), only when the repository variable AIGUARD_RELEASE_ENABLED is "true", and only
+# in the "release" environment, whose protection rules (required reviewers, the main branch only) the owner sets in the
+# repository settings. It builds the package with our identity, signs it with Azure Artifact Signing through
+# build/msix/sign.ps1, and records build provenance. Nothing secret is in this file or the repository: Azure is reached
+# with an OIDC federated credential (no client secret); the account, profile and endpoint come from environment
+# variables. See docs/signing.md.
+#
+# Actions are pinned to full commit SHAs (the version in the comment). Only this job can request an OIDC token and
+# write attestations.
+
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version (for example 1.0.0.0)"
+        required: true
+
+permissions: {}
+
+jobs:
+  build-sign-attest:
+    if: vars.AIGUARD_RELEASE_ENABLED == 'true'
+    runs-on: windows-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The Artifact Signing dlib runs on the .NET 8 runtime, alongside the SDK from global.json.
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+          dotnet-version: 8.0.x
+
+      # package.ps1 refuses to pack a real identity while ExpectedPackage.FamilyNames is empty (F16).
+      - name: Package
+        shell: pwsh
+        run: ./build/msix/package.ps1 -Version "${{ inputs.version }}" -Out artifacts -Name "${{ vars.AIGUARD_PACKAGE_NAME }}" -Publisher "${{ vars.AIGUARD_PUBLISHER }}"
+
+      # OIDC: the federated credential is set up on the Azure side for this repository and the "release" environment.
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      # F22a.1: SignTool and the dlib come from the hash-locked packaging-tools restore, at exact paths (see sign.ps1).
+      - name: Sign (Azure Artifact Signing)
+        shell: pwsh
+        run: |
+          # The metadata lives outside the repository (sign.ps1 refuses one inside it).
+          $metadata = Join-Path $env:RUNNER_TEMP "metadata.json"
+          @{ Endpoint = "${{ vars.ARTIFACT_SIGNING_ENDPOINT }}"; CodeSigningAccountName = "${{ vars.ARTIFACT_SIGNING_ACCOUNT }}"; CertificateProfileName = "${{ vars.ARTIFACT_SIGNING_PROFILE }}"; CorrelationId = "${{ github.run_id }}" } |
+            ConvertTo-Json | Set-Content -Path $metadata -Encoding utf8
+          $package = (Get-Item artifacts/*.msix).FullName
+          ./build/msix/sign.ps1 -Package $package -Metadata $metadata
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: artifacts/*.msix
+
+      - name: Upload signed package
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: msix-signed
+          path: artifacts/*.msix

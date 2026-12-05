@@ -1,0 +1,1 @@
+{"milestone":"P1","commit":"219dfa3","when":"2026-10-10 22:20","passed":691,"failed":0,"skipped":0,"notes":"Well-known installers from vendors such as uv, Bun and code-server, run exactly as the vendor documents, are now a medium finding rather than a serious one; anything else that downloads and runs code still counts as serious."}

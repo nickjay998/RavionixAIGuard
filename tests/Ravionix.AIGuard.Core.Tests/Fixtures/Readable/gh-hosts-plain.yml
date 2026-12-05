@@ -1,0 +1,7 @@
+github.com:
+    users:
+        fake-user:
+            oauth_token: __FAKE_TOKEN__
+    git_protocol: https
+    oauth_token: __FAKE_TOKEN__
+    user: fake-user

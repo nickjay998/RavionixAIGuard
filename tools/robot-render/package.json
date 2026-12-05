@@ -1,0 +1,13 @@
+{
+  "name": "aiguard-robot-render",
+  "private": true,
+  "description": "Dev-time only: renders the robot companion into PNG frames for the desktop app. Never shipped.",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "25.16.0",
+    "three": "0.160.0"
+  }
+}
