@@ -219,7 +219,7 @@ public sealed partial class RepoHardeningTests
     }
 
     [Fact]
-    public void SecurityMdSaysWhereToReportAndHowFastWeAnswer()
+    public void SecurityMdSaysWhereToReportAndWhatHappensNext()
     {
         var security = File.ReadAllText(Repo.At("SECURITY.md"));
 
@@ -227,8 +227,7 @@ public sealed partial class RepoHardeningTests
         security.ShouldNotContain("angstroma.com");
         security.ShouldContain("**free, open-source project by Nick J.**");
         security.ShouldContain("https://ravionix.com/legal/responsible-disclosure");
-        security.ShouldContain("within **3 business days**");
-        security.ShouldContain("within **10 business days**");
+        security.ShouldContain("## What happens next");
         security.ShouldContain("## Safe harbour");
         security.ShouldContain("## Out of scope");
         security.ShouldContain("latest beta");

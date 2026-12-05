@@ -6,6 +6,6 @@
 
 - [ ] Tests added or updated, and `dotnet test` passes
 - [ ] `dotnet format --verify-no-changes` is clean
-- [ ] Keeps every promise in the README (no conversation content, no full secrets, no network, no unasked changes)
+- [ ] Follows the design principles in the README (no conversation content, no full secrets, no network, no unapproved changes)
 - [ ] Any fixture secrets are obviously fake
 - [ ] Commits are signed off (`git commit -s`)

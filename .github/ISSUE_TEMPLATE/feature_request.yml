@@ -14,9 +14,9 @@ body:
       label: Your idea
       description: If it's a new agent, link the vendor's docs for its config files.
   - type: checkboxes
-    id: promises
+    id: principles
     attributes:
-      label: Promises
+      label: Design principles
       options:
-        - label: This keeps AI Guard's promises (no conversation content, no full secrets, no network, nothing changed without asking).
+        - label: This follows AI Guard's design principles (no conversation content, no full secrets, no network, nothing changed without approval).
           required: true

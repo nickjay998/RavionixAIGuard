@@ -6,27 +6,25 @@ A local-only Windows app that finds the AI agents on a PC (Claude Code, Claude D
 VS Code + Copilot and others), reads what they are allowed to do, judges the risk and explains it in
 plain English.
 
-> **Free preview, open source.** AI Guard is a free, open-source project by Nick J., still in active development.
-> Expect rough edges, and please [report bugs](../../issues). Download builds only from this repo's
-> [Releases](../../releases) or ravionix.com. Preview builds aren't code-signed yet, so Windows SmartScreen may warn
-> you before the first run.
+> **Preview.** AI Guard is an open-source project by Nick J. and is under active development. Bug reports are
+> welcome in [Issues](../../issues). Official builds are published only on this repo's [Releases](../../releases) page
+> and ravionix.com. Preview builds are not code-signed, so Windows SmartScreen may show a warning on first run.
 
-## Promises
+## Design principles
 
-1. Never reads AI conversation content, prompts or history.
-2. Never displays or logs a full secret (provider, prefix and last four characters only).
-3. Never changes a setting without your OK. Every fix shows you the change first and can be undone.
-4. Nothing leaves the PC: no telemetry, no cloud calls, no update check in v1.
-5. Every finding says where it was found, why it matters and what to do.
-6. Everything it reads is treated as hostile: size-capped, parsed safely, never executed.
+1. AI conversation content, prompts and history are not read.
+2. Secrets are shown masked: provider, prefix and last four characters only.
+3. Settings change only with your approval. Each fix shows the change first and can be undone.
+4. Local only: no telemetry, no cloud calls and no update check.
+5. Each finding states where it was found, why it matters and what to do.
+6. Files are treated as untrusted input: size-capped, parsed safely and never executed.
 
-Promises 4 and 6 are enforced at build time (`BannedSymbols.txt`) and by architecture tests.
+Principles 4 and 6 are enforced at build time (`BannedSymbols.txt`) and by architecture tests.
 
 ## Security
 
-Found a vulnerability in AI Guard? Please email **security@ravionix.com** (not a public issue). See
-[SECURITY.md](SECURITY.md) for what to include, how soon we answer, safe harbour for good-faith research, and what is
-out of scope.
+Report vulnerabilities privately to **security@ravionix.com**, not in a public issue. See
+[SECURITY.md](SECURITY.md) for what to include, safe harbour for good-faith research, and what is out of scope.
 
 ## Layout
 
@@ -178,13 +176,13 @@ Requires the .NET SDK pinned in `global.json`.
 
 ## Contributing
 
-Contributions are welcome: new checks, support for more AI agents, fixes and tests. Read
-[CONTRIBUTING.md](CONTRIBUTING.md) to get started, and please follow the [code of conduct](CODE_OF_CONDUCT.md).
+Contributions are welcome, including new checks, support for more AI agents, fixes and tests. See
+[CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Download
 
-Preview builds are on the [Releases](../../releases) page: a portable zip, not code-signed yet. Each release lists
-its SHA-256, and you can check that a download was built from this repo by GitHub Actions:
+Preview builds are published on the [Releases](../../releases) page as a portable zip (not code-signed). Each release
+lists its SHA-256, and its build provenance can be verified with:
 
 ```
 gh attestation verify RavionixAIGuard-<version>-win-x64-preview.zip --repo nickjay998/RavionixAIGuard
@@ -192,8 +190,8 @@ gh attestation verify RavionixAIGuard-<version>-win-x64-preview.zip --repo nickj
 
 ## Name and logo
 
-You're welcome to fork AI Guard and build on it. The RAVIONIX name and logo aren't covered by the license, so if you
-share a modified version, please give it a different name, so nobody mistakes it for an official build.
+The license allows forks and modified versions. It does not cover the RAVIONIX name or logo, so modified versions
+must be distributed under a different name.
 
 ## License
 

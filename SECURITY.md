@@ -1,8 +1,5 @@
 # Security policy
 
-AI Guard is a security tool, so we take reports about its own weaknesses seriously. Thank you for helping keep its
-users safe.
-
 Ravionix AI Guard is a **free, open-source project by Nick J.**, part of RAVIONIX. Genuine builds come only from the
 official GitHub releases or ravionix.com.
 
@@ -22,16 +19,12 @@ your report; a made-up value is enough to show the problem.
 
 ## What happens next
 
-- We acknowledge your report within **3 business days**.
-- We send a triage decision and a severity assessment within **10 business days**.
-- We keep you updated until it is fixed.
-
-Please allow us a reasonable period to fix the problem before any public disclosure. If you don't hear back, write
-again: email does go astray.
+Reports are reviewed in the order they arrive. Valid reports are confirmed, assessed for severity and fixed in a
+future release. Please allow a reasonable period for a fix before any public disclosure.
 
 ## Supported versions
 
-AI Guard is in beta. Only the **latest beta release** gets security fixes; please update before reporting, if you can.
+AI Guard is in preview. Only the **latest beta release** receives security fixes; please update before reporting.
 
 ## Safe harbour
 

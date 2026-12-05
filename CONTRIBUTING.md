@@ -1,15 +1,14 @@
 # Contributing to Ravionix AI Guard
 
-Thanks for helping. AI Guard is a free, open-source project by one developer, and every fix, test, rule or bug
-report makes it better for the people who rely on it.
+AI Guard is an open-source project, and fixes, tests, new checks and bug reports are welcome.
 
 ## Before you start
 
 - **Security problems go to security@ravionix.com, not a public issue.** See [SECURITY.md](SECURITY.md).
 - For anything bigger than a small fix, open an issue first so we can agree on the approach before you spend time on it.
-- Read the six promises in the [README](README.md). A change that weakens one of them is treated as a bug, however
-  useful it looks. In short: never read conversation content, never show or log a full secret, never change a setting
-  without the user's OK, never touch the network, explain every finding, and treat everything read as hostile.
+- Read the six design principles in the [README](README.md). A change that weakens one of them is treated as a bug.
+  In short: no conversation content, no full secrets shown or logged, no setting changed without approval, no network
+  access, every finding explained, and all input treated as untrusted.
 
 ## Build and test
 
