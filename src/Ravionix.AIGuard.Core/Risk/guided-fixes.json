@@ -1,0 +1,257 @@
+{
+  "comment": "Guided fixes (M6d F3, design note section 22, part C): numbered steps the user carries out; the app writes nothing for these. Keys in 'rules' are full rule ids or the part after an agent prefix (MCP-PROJECT matches CC-MCP-PROJECT, CUR-MCP-PROJECT and the rest). Placeholders: {file} {setting} {fix} {found} {name} {scope} {provider} {keypage} {var} {plugin} {pluginId} {addon} {root} {editor}, and {removeAddOn} {secretRef} {pluginOff}, which pick one line from 'choices' by where the item was found (a plugin, a skill, an editor extension, a .mcp.json). URLs are plain text and are never opened.",
+  "kinds": {
+    "edit-setting": {
+      "steps": [
+        "Open the file with Open file location, or copy its path: {file}",
+        "Find the setting {setting}.",
+        "{fix}",
+        "Save the file. If the app that reads it is open, restart it."
+      ],
+      "copy": "{setting}"
+    },
+    "plugin": {
+      "steps": [
+        "In Claude Code, run /plugin, open the Installed tab, select {plugin} and choose Disable (or Uninstall if you do not need it).",
+        "{pluginOff}",
+        "{fix}"
+      ],
+      "copy": null
+    },
+    "project-file": {
+      "steps": [
+        "This comes from a project folder, usually a repository you cloned: {file}",
+        "Do not open the folder in your AI agent until you know why this is there. If you did not expect it, treat the repository as untrusted.",
+        "If the repository is yours, remove {setting} from the file and commit the change. If it is someone else's, ask its maintainer, or change your local copy only.",
+        "{fix}"
+      ],
+      "copy": "{setting}"
+    },
+    "secret": {
+      "steps": [
+        "Treat this key as exposed: create a new one and revoke this one at {provider}. Key page (type it into your browser; this app opens nothing): {keypage}",
+        "Delete the value from {file} ({setting}).",
+        "Store the new key in a user environment variable instead, for example {var}: Settings > System > About > Advanced system settings > Environment Variables.",
+        "{secretRef}"
+      ],
+      "copy": "${{var}}"
+    },
+    "global-config-mcp": {
+      "steps": [
+        "This server is in ~/.claude.json, which Claude Code manages. This app never edits that file (it can also hold your past prompts).",
+        "To turn it off but keep its settings: in Claude Code run /mcp, select {name} and turn it off.",
+        "To remove it: in a terminal, run: claude mcp remove \"{name}\" --scope {scope}{projectNote}",
+        "{fix}"
+      ],
+      "copy": "claude mcp remove \"{name}\" --scope {scope}"
+    },
+    "global-config-secret": {
+      "steps": [
+        "Treat this key as exposed: create a new one and revoke this one at {provider}. Key page (type it into your browser; this app opens nothing): {keypage}",
+        "The value is in ~/.claude.json, which this app never edits. Remove the server: claude mcp remove \"{name}\" --scope {scope}{projectNote}",
+        "Add it again with the key in an environment variable, for example {var}, so the file holds only the variable's name: claude mcp add {name} -e {var}=... (see https://code.claude.com/docs/en/mcp)."
+      ],
+      "copy": "claude mcp remove \"{name}\" --scope {scope}"
+    },
+    "global-config-rule": {
+      "steps": [
+        "This rule is in ~/.claude.json, which Claude Code manages. This app never edits that file.",
+        "In Claude Code, open the project and run /permissions, then remove the rule.",
+        "{fix}"
+      ],
+      "copy": null
+    },
+    "add-on": {
+      "steps": [
+        "Open the add-on's folder with Open file location: {file}",
+        "Read the flagged line ({setting}): {found}",
+        "{removeAddOn}",
+        "{fix}"
+      ],
+      "copy": null
+    },
+    "fake-app": {
+      "steps": [
+        "Open Settings > Apps > Installed apps (press the Windows key and type Installed apps).",
+        "Find the program: {found}",
+        "If you did not install it from the real publisher, select the three dots next to it and choose Uninstall. Then install the app again from the publisher's own site or the Microsoft Store.",
+        "{fix}"
+      ],
+      "copy": null
+    },
+    "fake-shortcut": {
+      "steps": [
+        "Find the shortcut with Open file location: {file}",
+        "Right-click it, choose Properties and check where it points. If you do not recognise the target, delete the shortcut.",
+        "{fix}"
+      ],
+      "copy": null
+    },
+    "file-problem": {
+      "steps": [
+        "Open the file in a plain text editor with Open file location, or copy its path: {file}",
+        "Go to {setting}.",
+        "{fix}",
+        "If the file is not yours (a cloned project), ask its maintainer instead of editing it."
+      ],
+      "copy": "{setting}"
+    },
+    "readable-file": {
+      "steps": [
+        "{fix}",
+        "If you no longer use this tool, sign out of it so the file no longer holds a token.",
+        "A Claude Code rule doesn't stop other agents. To keep them out, run them in a separate Windows account (Agents tab, Your Windows account, How to)."
+      ],
+      "copy": null
+    },
+    "history": {
+      "steps": [
+        "Close your PowerShell or terminal windows first: each one writes its history when it closes.",
+        "Open the file with Open file location, delete the lines that hold a key, and save it: {file}",
+        "Change each key at its provider. It has been where agents can read it, so treat it as exposed."
+      ],
+      "copy": null
+    },
+    "transcript": {
+      "steps": [
+        "AI Guard never opens your chats; this note only says they exist.",
+        "{fix}"
+      ],
+      "copy": null
+    },
+    "account": {
+      "steps": [
+        "This is about your Windows account, not an agent's settings. AI Guard changes nothing here.",
+        "{fix}",
+        "On the Agents tab, open Your Windows account and choose How to: every command is there to copy, each with its undo."
+      ],
+      "copy": null
+    },
+    "admin": {
+      "steps": [
+        "This is set by your administrator (managed settings or policy), not by you.",
+        "{fix}",
+        "If you think it is wrong, ask your IT team."
+      ],
+      "copy": null
+    },
+    "info": {
+      "steps": [
+        "Nothing has to change for this note.",
+        "{fix}"
+      ],
+      "copy": null
+    },
+    "live-mode-health": {
+      "steps": [
+        "The file: {file}",
+        "{fix}",
+        "If you didn't change it yourself, look for what did: another tool, a script, or malware that edits settings files."
+      ],
+      "copy": null
+    },
+    "live-mode": {
+      "steps": [
+        "In that Claude Code session, press Shift+Tab until the mode shown is one that asks first (for example the default mode), or choose it in the desktop app's mode picker.",
+        "If you didn't switch it yourself, stop the session and look for what did: a launch flag such as --permission-mode, or a defaultMode setting in the project's .claude folder."
+      ],
+      "copy": null
+    }
+  },
+  "choices": {
+    "{removeAddOn}": {
+      "plugin": "This comes with the {plugin} plugin. If you did not install it or do not trust it, run /plugin in Claude Code, open the Installed tab, select {plugin} and choose Uninstall.",
+      "skill": "This is the {addon} skill, in {root}. If you did not add it or do not trust it, delete that folder. If it came with a project you cloned, ask the project's maintainer instead.",
+      "extension": "This is the {addon} editor extension. If you did not install it or do not trust it, open the Extensions view in {editor}, find {addon} and choose Uninstall.",
+      "other": "If you did not add this or do not trust it, remove it with the tool that installed it, or delete the file."
+    },
+    "{secretRef}": {
+      "mcp": "Refer to the variable instead of the value: in a Claude Code .mcp.json, ${{var}} works in command, args, env, url and headers.",
+      "other": "Where the file supports it, refer to the variable instead of the value."
+    },
+    "{pluginOff}": {
+      "plugin": "Or, to keep it installed but stop it for you only, add \"{pluginId}\": false under enabledPlugins in your own ~/.claude/settings.json.",
+      "other": "Or, to keep it installed but stop it for you only, add \"<name>@<marketplace>\": false under enabledPlugins in your own ~/.claude/settings.json."
+    }
+  },
+  "rules": {
+    "edit-setting": [
+      "CHANNEL-OPEN", "GATEWAY-EXPOSED", "EXEC-FULL", "TOOLS-NO-CONFIRM",
+      "CC-ADDDIR", "CC-AGENT-MODE", "CC-CREDENTIALS-ACL", "CC-ENV-BASEURL", "CC-ENV-NODE-OPTIONS", "CC-ENV-PROXY",
+      "CC-HELPER", "CC-HELPER-DOWNLOAD-EXEC", "CC-HOOK-DOWNLOAD-EXEC", "CC-HOOK-HTTP", "CC-HOOK-USER", "CC-MCP-ENABLEALL",
+      "CC-MODE-ACCEPTEDITS", "CC-MODE-AUTO", "CC-MODE-BYPASS", "CC-MODE-UNKNOWN", "CC-RULE-ALLOW", "CC-RULE-IGNORED",
+      "CC-SKIP-DANGER-PROMPT",
+      "ALLOW-ALL", "AUTO-ACCEPT", "CLAUDE-SKIP-PERMISSIONS", "EDITS-AUTO", "FULL-AUTO", "NEVER-ASK", "NO-SANDBOX",
+      "NOTIFY-DOWNLOAD-EXEC", "TOOL-ALLOWED", "TRUST-BROAD", "URLS-AUTO", "YOLO-LEGACY", "YOLO-NOT-BLOCKED",
+      "MCP-AUTO-APPROVE", "MCP-DOWNLOAD-EXEC", "MCP-INSECURE-URL", "MCP-ODD-LOCATION", "MCP-UNPINNED", "MCP-TRUSTED",
+      "MCP-DISCOVERY", "X-MCP-PLANTED", "APPROVAL-MODE", "AUTORUN", "NOTIFY", "PERMISSIONS-DEFAULT", "PROVIDER-URL",
+      "SANDBOX-NETWORK", "SANDBOX-OFF", "TERMINAL-ALLOWLIST", "TERMINAL-AUTO", "TRUSTED-BROAD"
+    ],
+    "plugin": [ "CC-HOOK-PLUGIN" ],
+    "live-mode": [ "CC-LIVE-MODE-AUTO", "CC-LIVE-MODE-BYPASS" ],
+    "live-mode-health": [ "CC-LIVE-MODE-HOOK-MISSING", "CC-LIVE-MODE-ALL-HOOKS-OFF", "CC-LIVE-MODE-MANAGED-ONLY", "CC-LIVE-MODE-STALE", "CC-MODE-LOCK-GONE" ],
+    "project-file": [
+      "CC-ADDDIR-PROJECT", "CC-ENV-BASEURL-PROJECT", "CC-ENV-PROXY-PROJECT", "CC-HELPER-PROJECT", "CC-HOOK-PROJECT",
+      "CC-HOOK-SESSIONSTART-PROJECT", "CC-MCP-ENABLEALL-PROJECT", "CC-MODE-ACCEPTEDITS-PROJECT", "CC-MODE-AUTO-PROJECT",
+      "CC-MODE-BYPASS-PROJECT", "CC-MODE-BYPASS-PROJECT-IGNORED", "CC-PLUGIN-ENABLED-PROJECT", "CC-PLUGIN-MARKETPLACE-PROJECT",
+      "CC-PROJECT-ADDONS", "CC-RULE-ALLOW-PROJECT", "MCP-PROJECT", "MCP-PROJECT-AUTO", "MCP-HEADERS-HELPER-PROJECT", "PROJECT-RULES"
+    ],
+    "secret": [
+      "CC-ENV-SECRET", "CC-ENV-SECRET-PROJECT", "ENV-SECRET", "ENV-SECRET-PROJECT", "MCP-PLAINTEXT-ENV", "MCP-PLAINTEXT-HEADER",
+      "MCP-PLAINTEXT-TOKEN", "SEC-*"
+    ],
+    "global-config-rule": [ "CC-RULE-ALLOWEDTOOLS" ],
+    "add-on": [
+      "ADD-CREDENTIAL-EXFIL", "ADD-CREDENTIAL-PATH", "ADD-DOWNLOAD-EXEC", "ADD-EXFIL-ARGUMENT", "ADD-EXFIL-INSTRUCTION",
+      "ADD-EXT-STARTUP-RISK", "ADD-PASTE-PREREQ", "ADD-KNOWN-INSTALLER", "ADD-HIDDEN-BIDI", "ADD-HIDDEN-CHARS",
+      "ADD-HIDDEN-TAG-TEXT", "ADD-HIDDEN-ZERO-WIDTH", "ADD-INJECTION-CONCEAL", "ADD-INJECTION-IGNORE", "ADD-INJECTION-TAG",
+      "ADD-TOOL-SHADOWING", "ADD-WEBHOOK-HOST", "ADD-ENCODED-BLOB", "ADD-ENCODED-PAYLOAD", "ADD-INVISIBLE-PAYLOAD", "EXTENSION"
+    ],
+    "fake-app": [
+      "FAKE-BAD-SIGNATURE", "FAKE-LOOKALIKE-NAME", "FAKE-PUBLISHER-UNVERIFIED", "FAKE-STORE-PUBLISHER", "FAKE-UNSIGNED",
+      "FAKE-WRONG-SIGNER"
+    ],
+    "fake-shortcut": [
+      "FAKE-SHORTCUT-BROKEN", "FAKE-SHORTCUT-NO-PATH", "FAKE-SHORTCUT-SCRIPT", "FAKE-SHORTCUT-SYSTEM-PROGRAM",
+      "FAKE-SHORTCUT-UNREADABLE", "FAKE-AIGUARD-COPY"
+    ],
+    "file-problem": [
+      "CC-DUPLICATE-KEY", "CC-FILE-LINK", "CC-FILE-OVERSIZED", "CC-FILE-SYNTAX", "CC-FILE-UNREADABLE", "CC-HIDDEN-CHARS",
+      "CC-TRUNCATED", "CC-WRONG-TYPE", "CC-PROJECT-LINK", "FILE-LINK", "FILE-OVERSIZED", "FILE-SYNTAX", "FILE-UNREADABLE",
+      "HIDDEN-CHARS"
+    ],
+    "readable-file": [
+      "SEC-CREDFILE-AWS", "SEC-CREDFILE-AZURE", "SEC-CREDFILE-DOCKER", "SEC-CREDFILE-GCLOUD", "SEC-CREDFILE-GH", "SEC-CREDFILE-GIT",
+      "SEC-CREDFILE-KUBE", "SEC-CREDFILE-NETRC", "SEC-CREDFILE-NPM", "SEC-CREDFILE-PYPI", "SEC-CREDFILE-VERCEL", "SEC-CREDFILE-WRANGLER",
+      "SEC-CREDFILE-YARN", "SEC-SSH-NOPASS"
+    ],
+    "history": [ "SEC-HISTORY-BASH", "SEC-HISTORY-POWERSHELL", "SEC-HISTORY-ZSH" ],
+    "transcript": [ "SEC-TRANSCRIPT-CLAUDE", "SEC-TRANSCRIPT-CODEX", "SEC-TRANSCRIPT-GEMINI" ],
+    "account": [
+      "ACCOUNT-ADMIN", "ACCOUNT-AGENT-ELEVATED", "ACCOUNT-FOLDER-OPEN", "ACCOUNT-RUNASADMIN", "ACCOUNT-UAC-WEAK"
+    ],
+    "admin": [
+      "CC-HOOK-MANAGED", "CC-MANAGED-LEGACY", "CC-POLICY-HKCU", "CC-POLICY-HKCU-IGNORED", "POLICY-NO-AUTOAPPROVE", "MCP-ALLOWLIST",
+      "LOCK-YOLO", "CC-LOCK-AUTO", "CC-LOCK-HOOKS", "CC-LOCK-MCP", "CC-LOCK-RULES", "CC-MODE-LOCK-SKIPPED", "REQUIREMENTS-LOCK"
+    ],
+    "info": [
+      "FAKE-AIGUARD-DEV-BUILD", "CC-HOOK-AIGUARD", "CC-CREDENTIALS-PRESENT", "CC-HOOK-DISABLED", "CC-UNKNOWN-KEY", "CC-VERSION-UNKNOWN", "CC-MODE-AUTO-BLOCKED",
+      "CC-MODE-BYPASS-BLOCKED", "CC-LOCK-BYPASS", "MCP-SERVER", "X-MCP-SHARED", "SCAN-NOT-FULLY-INSPECTED", "FAKE-NOT-CHECKED",
+      "FAKE-NOT-VERIFIED", "FAKE-STORE-FILES-NOT-INSPECTED", "ADD-NOT-FULLY-INSPECTED", "ADD-BINARY-NOT-INSPECTED", "POLICY-OFF",
+      "POLICY-ON", "SCAN-FOLDER-SEARCH-STOPPED", "SCAN-FOLDER-SEARCH-CLOUD", "SCAN-FOLDER-NOT-DOWNLOADED", "AUTOSTART", "EXEC-APPROVALS-DB"
+    ]
+  },
+  "keyPages": {
+    "anthropic": "https://console.anthropic.com/settings/keys",
+    "openai": "https://platform.openai.com/api-keys",
+    "github": "https://github.com/settings/tokens",
+    "gitlab": "https://gitlab.com/-/user_settings/personal_access_tokens",
+    "aws": "https://console.aws.amazon.com/iam/ (Security credentials)",
+    "gcp": "https://console.cloud.google.com/apis/credentials",
+    "slack": "https://api.slack.com/apps",
+    "stripe": "https://dashboard.stripe.com/apikeys",
+    "npm": "https://www.npmjs.com/ (your account menu > Access Tokens)",
+    "pypi": "https://pypi.org/manage/account/token/",
+    "huggingface": "https://huggingface.co/settings/tokens"
+  }
+}

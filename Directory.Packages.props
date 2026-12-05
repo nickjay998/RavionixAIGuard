@@ -1,0 +1,39 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <!-- Analyzers -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+  </ItemGroup>
+
+  <!-- Native interop: compile-time source generator, no runtime dependency (same version as RavionixGuard). -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Windows.CsWin32" Version="0.3.355" />
+  </ItemGroup>
+
+  <!-- Packaging dry run only (build/msix): MakeAppx from the Windows SDK build tools. Never shipped. -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2705" />
+    <!-- F22a.1: the Artifact Signing dlib for SignTool, pinned and hash-locked (release signing only). -->
+    <PackageVersion Include="Microsoft.ArtifactSigning.Client" Version="1.0.128" />
+    <!-- F23: build-time obfuscator (build/obfuscate), owner-approved 2026-10-28. Not shipped. -->
+    <PackageVersion Include="Obfuscar" Version="2.2.50" />
+  </ItemGroup>
+  <!--
+    Test stack, matching RavionixGuard. Shouldly (BSD) rather than FluentAssertions, whose 8.x line
+    needs a paid commercial licence.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+    <PackageVersion Include="NetArchTest.Rules" Version="1.3.2" />
+    <PackageVersion Include="Shouldly" Version="4.3.0" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.0" />
+  </ItemGroup>
+
+</Project>

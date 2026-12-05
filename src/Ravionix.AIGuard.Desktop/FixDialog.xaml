@@ -1,0 +1,144 @@
+<Window x:Class="Ravionix.AIGuard.Desktop.FixDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Ravionix.AIGuard.Desktop.ViewModels"
+        Title="{Binding Title}" Width="600" SizeToContent="Height" MaxHeight="760" MinHeight="320"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14"
+        Background="{DynamicResource Brush.Surface}" Foreground="{DynamicResource Brush.Text}"
+        AutomationProperties.Name="{Binding Title, StringFormat='Fix preview: {0}'}">
+    <!--
+        The fix preview (F6). It shows exactly what the fix writes, as a line diff, before anything happens.
+        Cancel is the default button and has focus first, as No was in the old Yes/No box; Escape cancels.
+        Only Apply fix makes the change. While walking through "Fix N now", Skip this one (F7) moves on to the
+        next fix without changing anything.
+    -->
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <DockPanel Margin="30,26">
+        <DockPanel DockPanel.Dock="Top">
+            <TextBlock DockPanel.Dock="Right" Text="{Binding Counter}" Style="{StaticResource Text.Small}" VerticalAlignment="Center"
+                       Visibility="{Binding HasCounter, Converter={StaticResource ShowWhenTrue}}" />
+            <Label Style="{StaticResource LevelPill}" />
+        </DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Title}" Style="{StaticResource Text.Title}" FontSize="23" Margin="0,18,0,8" />
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Why}" Style="{StaticResource Text.Body}"
+                   Visibility="{Binding HasWhy, Converter={StaticResource ShowWhenTrue}}" />
+
+        <StackPanel DockPanel.Dock="Bottom">
+            <Border Background="{DynamicResource Brush.InfoBack}" CornerRadius="10" Padding="14,12" Margin="0,18,0,0">
+                <DockPanel>
+                    <Path DockPanel.Dock="Left" Data="{StaticResource Icon.Undo}" Stroke="{DynamicResource Brush.InfoText}" StrokeThickness="1.8" Width="18" Height="18"
+                          Stretch="Uniform" Margin="0,1,10,0" VerticalAlignment="Top" />
+                    <TextBlock Text="{Binding UndoNote}" Style="{StaticResource Text.Body}" FontSize="13" Foreground="{DynamicResource Brush.InfoText}" />
+                </DockPanel>
+            </Border>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button x:Name="CancelButton" Style="{StaticResource Button.Secondary}" Content="_Cancel" IsCancel="True" IsDefault="True" MinHeight="44" Margin="0,0,10,0"
+                        AutomationProperties.Name="Cancel: change nothing" />
+                <Button Style="{StaticResource Button.Secondary}" Content="_Skip this one" MinHeight="44" Margin="0,0,10,0" Click="OnSkip"
+                        Visibility="{Binding CanSkip, Converter={StaticResource ShowWhenTrue}}"
+                        AutomationProperties.Name="Skip this one: change nothing and show the next fix" />
+                <!-- F28: every remaining change on one list first; nothing is applied from here. -->
+                <Button Style="{StaticResource Button.Secondary}" MinHeight="44" Margin="0,0,10,0" Click="OnRest"
+                        Visibility="{Binding HasRest, Converter={StaticResource ShowWhenTrue}}"
+                        AutomationProperties.Name="{Binding RestCount, StringFormat='Apply all the rest, {0} changes: shows every change on one list first'}">
+                    <AccessText Text="{Binding RestCount, StringFormat='Apply all the _rest ({0})...'}" />
+                </Button>
+                <Button Style="{StaticResource Button.Primary}" Content="_Apply fix" MinHeight="44" Click="OnApply"
+                        Visibility="{Binding IsChange, Converter={StaticResource ShowWhenTrue}}"
+                        AutomationProperties.Name="Apply fix: make the change shown above" />
+                <!-- F9: a removal says what it does. -->
+                <Button Style="{StaticResource Button.Primary}" Content="_Remove it" MinHeight="44" Click="OnApply"
+                        Visibility="{Binding IsRemoval, Converter={StaticResource ShowWhenTrue}}"
+                        AutomationProperties.Name="Remove it: remove the entry shown above" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- F9: a removal with many copies can be long; the change scrolls, the buttons and the undo note stay in view. -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="0,20,0,0">
+            <TextBlock Text="What will change" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <Border BorderBrush="{DynamicResource Brush.Line}" BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+                <StackPanel>
+                    <Border Background="{DynamicResource Brush.Ground}" Padding="12,8" CornerRadius="10,10,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{Binding DiffHeader}" Style="{StaticResource Text.Small}" FontSize="12" />
+                            <TextBox Text="{Binding FilePath, Mode=OneWay}" Style="{StaticResource Box.Mono}" BorderThickness="0" Padding="0,2,0,0" Background="Transparent"
+                                     Foreground="{DynamicResource Brush.TextMuted}" AutomationProperties.Name="The settings file this fix changes" />
+                        </StackPanel>
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding Lines}" Focusable="False" AutomationProperties.Name="What will change, line by line">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="vm:DiffLine">
+                                <Border Padding="12,8" AutomationProperties.Name="{Binding AutomationName}">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="{DynamicResource Brush.AddedBack}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Kind}" Value="{x:Static vm:DiffKind.Removed}">
+                                                    <Setter Property="Background" Value="{DynamicResource Brush.RemovedBack}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Kind}" Value="{x:Static vm:DiffKind.Context}">
+                                                    <Setter Property="Background" Value="{DynamicResource Brush.Surface}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Left" Text="{Binding Sign}" FontFamily="{StaticResource Font.Mono}" FontSize="13" Width="18" />
+                                        <TextBlock Text="{Binding Text}" FontFamily="{StaticResource Font.Mono}" FontSize="13" TextWrapping="Wrap" />
+                                        <DockPanel.Style>
+                                            <Style TargetType="DockPanel">
+                                                <Setter Property="TextElement.Foreground" Value="{DynamicResource Brush.AddedText}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Kind}" Value="{x:Static vm:DiffKind.Removed}">
+                                                        <Setter Property="TextElement.Foreground" Value="{DynamicResource Brush.RemovedText}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Kind}" Value="{x:Static vm:DiffKind.Context}">
+                                                        <Setter Property="TextElement.Foreground" Value="{DynamicResource Brush.TextMuted}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DockPanel.Style>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <!-- F9: the same removal in the folder's copies, each its own fix; unticked unless the user ticks it. -->
+            <StackPanel Margin="0,12,0,0" Visibility="{Binding HasCopies, Converter={StaticResource ShowWhenTrue}}">
+                <CheckBox IsChecked="{Binding AlsoCopies}" AutomationProperties.Name="{Binding CopiesText}">
+                    <AccessText Text="{Binding CopiesText, StringFormat='_{0}'}" TextWrapping="Wrap" />
+                </CheckBox>
+                <ItemsControl ItemsSource="{Binding CopyPaths}" Focusable="False" Margin="26,4,0,0" AutomationProperties.Name="The copies">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Style="{StaticResource Text.Small}" FontSize="12" TextWrapping="Wrap" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding Notes}" Focusable="False" Margin="0,10,0,0" AutomationProperties.Name="Before you apply it"
+                          Visibility="{Binding HasNotes, Converter={StaticResource ShowWhenTrue}}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" Style="{StaticResource Text.Small}" Margin="0,2" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Style="{StaticResource Button.Link}" Content="Show file _location" Command="{Binding ShowLocationCommand}" Margin="0,10,0,0"
+                    AutomationProperties.Name="Show file location in File Explorer" ToolTip="Shows the file in File Explorer. Nothing is opened or run." />
+            <TextBlock Text="{Binding LocationNote}" Style="{StaticResource Text.Small}" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

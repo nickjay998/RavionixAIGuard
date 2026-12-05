@@ -1,0 +1,37 @@
+# F22a: Dependabot version updates. Weekly, grouped, a few PRs at a time.
+# - nuget: the central versions in Directory.Packages.props (and the locked restore files).
+# - github-actions: keeps the full-SHA pins and updates the version comment beside each.
+# - npm: the dev-time robot renderer only (tools/robot-render; never shipped).
+# Every update is a PR that CI (build, tests, vulnerable-package check, secret scan) and the design review.
+
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      nuget:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: "/tools/robot-render"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      robot-render:
+        patterns: ["*"]

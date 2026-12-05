@@ -1,0 +1,6 @@
+{
+  "Endpoint": "<Artifact Signing account endpoint, for example https://weu.codesigning.azure.net>",
+  "CodeSigningAccountName": "<Artifact Signing account name>",
+  "CertificateProfileName": "<Certificate profile name>",
+  "CorrelationId": "<Optional: a build id>"
+}

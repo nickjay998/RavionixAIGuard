@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    "Fix this" (M6d, design note section 22): the only code allowed to change a file the scanner reads,
+    and only after the user confirms a previewed change. Referenced by the desktop app alone, so Core
+    and the CLI stay read-only (tested). One value in one Claude Code settings file per fix; undo comes
+    from a journal that holds values only, never a copy of a file.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Ravionix.AIGuard.Fix</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ravionix.AIGuard.Core\Ravionix.AIGuard.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ravionix.AIGuard.Core.Tests" />
+    <InternalsVisibleTo Include="Ravionix.AIGuard.Core.Tests.Culture" />
+  </ItemGroup>
+
+</Project>

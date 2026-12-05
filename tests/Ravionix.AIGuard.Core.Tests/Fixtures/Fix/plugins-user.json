@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "helper@market": true,
+    "other@market": false
+  }
+}

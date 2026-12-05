@@ -1,0 +1,25 @@
+{
+  "name": "python",
+  "displayName": "Python",
+  "description": "Python language support with extension access points for IntelliSense (Pylance), Debugging (Python Debugger), linting, formatting, refactoring, unit tests, and more.",
+  "version": "2026.8.0",
+  "publisher": "ms-python",
+  "license": "MIT",
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["Programming Languages", "Debuggers", "Linters"],
+  "activationEvents": [
+    "onDebugInitialConfigurations",
+    "onLanguage:python",
+    "onDebugResolve:python",
+    "workspaceContains:mspythonconfig.json",
+    "workspaceContains:pyproject.toml",
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "browser": "./dist/extension.browser.js",
+  "contributes": {
+    "commands": [{ "command": "python.createTerminal", "title": "Create Terminal" }],
+    "configuration": { "properties": { "python.defaultInterpreterPath": { "type": "string", "default": "python" } } },
+    "languages": [{ "id": "pip-requirements", "aliases": ["pip requirements"] }]
+  }
+}

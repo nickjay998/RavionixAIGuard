@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Config
+users:
+- name: fake-user
+  user:
+    token: __FAKE_TOKEN__
+- name: exec-user
+  user:
+    exec:
+      command: fake-plugin

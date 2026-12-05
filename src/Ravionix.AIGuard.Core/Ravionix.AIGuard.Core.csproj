@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    All discovery, parsing, rules and scoring. No UI dependency, so the CLI, the desktop app and
+    (in v2) the service share one tested engine.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Ravionix.AIGuard.Core</RootNamespace>
+    <!--
+      Core is a library: the host decides the runtime culture mode (invariant in the CLI and tests,
+      full culture in the desktop app). Off here so the culture analyzers in culture.globalconfig run;
+      they skip every rule when this is on.
+    -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ravionix.AIGuard.Core.Tests" />
+    <InternalsVisibleTo Include="Ravionix.AIGuard.Core.Tests.Culture" />
+  </ItemGroup>
+
+  <!--
+    Rule packs are data, not code. Secret patterns are ported from gitleaks (MIT) by
+    tools/secret-rules/convert.py; add-on rules are our own (AddOns/addon-rules.json).
+  -->
+  <ItemGroup>
+    <GlobalAnalyzerConfigFiles Include="culture.globalconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Secrets\gitleaks-rules.json" LogicalName="Ravionix.AIGuard.Core.Secrets.gitleaks-rules.json" />
+    <EmbeddedResource Include="AddOns\addon-rules.json" LogicalName="Ravionix.AIGuard.Core.AddOns.addon-rules.json" />
+    <EmbeddedResource Include="FakeApps\ai-vendors.json" LogicalName="Ravionix.AIGuard.Core.FakeApps.ai-vendors.json" />
+    <EmbeddedResource Include="AddOns\installer-allowlist.json" LogicalName="Ravionix.AIGuard.Core.AddOns.installer-allowlist.json" />
+    <EmbeddedResource Include="Risk\guided-fixes.json" LogicalName="Ravionix.AIGuard.Core.Risk.guided-fixes.json" />
+  </ItemGroup>
+
+</Project>

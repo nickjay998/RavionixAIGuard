@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The whole Core test suite again, but with real culture data (InvariantGlobalization off) and a
+    non-English current culture, the way Core runs inside the desktop app. Default culture tr-TR (the
+    Turkish dotted/dotless I breaks naive case-insensitive matching); set AIGUARD_TEST_CULTURE to run
+    under another one, e.g. en-US (CI runs both). Same sources and fixtures, linked, never copied.
+  -->
+  <PropertyGroup>
+    <!-- The same Windows version as the desktop app it tests (F10). -->
+    <TargetFramework>net10.0-windows10.0.22000.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Ravionix.AIGuard.Core.Tests</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- The linked test code was written for the invariant project; culture analyzers on test code are noise here. Product code is held to them in Core. -->
+    <NoWarn>$(NoWarn);CA1304;CA1305;CA1307;CA1309;CA1310;CA1311</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Ravionix.AIGuard.Core.Tests\**\*.cs" Exclude="..\Ravionix.AIGuard.Core.Tests\obj\**;..\Ravionix.AIGuard.Core.Tests\bin\**" LinkBase="Linked" />
+    <None Include="..\Ravionix.AIGuard.Core.Tests\Fixtures\**\*" LinkBase="Fixtures" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Core\Ravionix.AIGuard.Core.csproj" />
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Cli\Ravionix.AIGuard.Cli.csproj" />
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Native\Ravionix.AIGuard.Native.csproj" />
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Native.Shell\Ravionix.AIGuard.Native.Shell.csproj" />
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Desktop\Ravionix.AIGuard.Desktop.csproj" />
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Fix\Ravionix.AIGuard.Fix.csproj" />
+    <!-- F27: the hook helper, under an alias: it compiles the protocol file too, so its copy must not clash with Core's. -->
+    <ProjectReference Include="..\..\src\Ravionix.AIGuard.Hook\Ravionix.AIGuard.Hook.csproj" Aliases="hook" />
+  </ItemGroup>
+
+</Project>

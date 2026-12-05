@@ -1,0 +1,31 @@
+{
+  "id": "ravionix-installer-allowlist",
+  "version": "1.0.0",
+  "source": "Well-known installers (P1, design policy in design note section 21). Each URL is exactly as the vendor's own installation docs give it, checked 2026-10-10. A line that pipes one of these, whole and literal, straight to the listed shell is Medium instead of High.",
+  "installers": [
+    {
+      "url": "https://astral.sh/uv/install.sh",
+      "shells": ["sh"],
+      "vendor": "Astral (uv)",
+      "source": "https://docs.astral.sh/uv/getting-started/installation/"
+    },
+    {
+      "url": "https://astral.sh/uv/install.ps1",
+      "shells": ["iex"],
+      "vendor": "Astral (uv)",
+      "source": "https://docs.astral.sh/uv/getting-started/installation/"
+    },
+    {
+      "url": "https://bun.com/install",
+      "shells": ["bash"],
+      "vendor": "Oven (Bun)",
+      "source": "https://bun.com/docs/installation"
+    },
+    {
+      "url": "https://code-server.dev/install.sh",
+      "shells": ["sh"],
+      "vendor": "Coder (code-server)",
+      "source": "https://coder.com/docs/code-server/install"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Ravionix.AIGuard.Cli/Ravionix.AIGuard.Cli.csproj" />
+    <Project Path="src/Ravionix.AIGuard.Core/Ravionix.AIGuard.Core.csproj" />
+    <Project Path="src/Ravionix.AIGuard.Desktop/Ravionix.AIGuard.Desktop.csproj" />
+    <Project Path="src/Ravionix.AIGuard.Native/Ravionix.AIGuard.Native.csproj" />
+    <Project Path="src/Ravionix.AIGuard.Fix/Ravionix.AIGuard.Fix.csproj" />
+    <Project Path="src/Ravionix.AIGuard.Hook/Ravionix.AIGuard.Hook.csproj" />
+    <Project Path="src/Ravionix.AIGuard.Native.Shell/Ravionix.AIGuard.Native.Shell.csproj" />
+    <Project Path="src/Ravionix.AIGuard.Protection/Ravionix.AIGuard.Protection.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ravionix.AIGuard.Core.Tests/Ravionix.AIGuard.Core.Tests.csproj" />
+    <Project Path="tests/Ravionix.AIGuard.Core.Tests.Culture/Ravionix.AIGuard.Core.Tests.Culture.csproj" />
+  </Folder>
+</Solution>

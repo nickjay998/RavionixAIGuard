@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    F27 (approved 2026-10-29; design note section 51): aiguard-hook.exe, the Claude Code hook helper for
+    Live mode watch. It reads the hook's JSON from stdin through an allow-list (event, mode, session id hashed at once,
+    folder, tool name), sends one small message to the running app over a current-user named pipe, and exits 0. It never
+    reads a file, never uses the network, never starts anything and has no P/Invoke. If anything fails, or AI Guard
+    isn't running, it prints nothing and exits 0, so Claude Code carries on. Framework-dependent: no AOT package.
+    It references nothing of AI Guard's except the protocol file, so it starts quickly.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>aiguard-hook</AssemblyName>
+    <!-- The package publishes it self-contained for win-x64 (build/msix/package.ps1), like the app. -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <RootNamespace>Ravionix.AIGuard.Hook</RootNamespace>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <TieredPGO>false</TieredPGO>
+    <AutoreleasePoolSupport>false</AutoreleasePoolSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Ravionix.AIGuard.Core\Watch\LiveModeProtocol.cs" Link="LiveModeProtocol.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ravionix.AIGuard.Core.Tests" />
+    <InternalsVisibleTo Include="Ravionix.AIGuard.Core.Tests.Culture" />
+  </ItemGroup>
+
+</Project>

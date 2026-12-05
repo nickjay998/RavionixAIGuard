@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ApplicationIcon>..\Ravionix.AIGuard.Desktop\Assets\app.ico</ApplicationIcon>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Ravionix.AIGuard.Cli</RootNamespace>
+    <AssemblyName>aiguard</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ravionix.AIGuard.Core\Ravionix.AIGuard.Core.csproj" />
+    <ProjectReference Include="..\Ravionix.AIGuard.Native\Ravionix.AIGuard.Native.csproj" />
+  </ItemGroup>
+
+</Project>

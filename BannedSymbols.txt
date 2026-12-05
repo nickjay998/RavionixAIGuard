@@ -1,0 +1,21 @@
+P:System.DateTime.UtcNow;Inject TimeProvider and call GetUtcNow() so time-dependent logic is testable.
+P:System.DateTime.Now;Inject TimeProvider and call GetUtcNow(). Local time must never be persisted or compared.
+P:System.DateTimeOffset.UtcNow;Inject TimeProvider and call GetUtcNow().
+P:System.DateTimeOffset.Now;Inject TimeProvider and call GetUtcNow().
+M:System.Threading.Thread.Sleep(System.Int32);Use await Task.Delay(delay, cancellationToken).
+M:System.Threading.Tasks.Task.Wait;Await the task. Blocking waits deadlock and ignore cancellation.
+P:System.Threading.Tasks.Task`1.Result;Await the task instead of blocking on Result.
+T:System.Runtime.Serialization.Formatters.Binary.BinaryFormatter;Insecure deserialization.
+M:System.Reflection.Assembly.LoadFrom(System.String);Arbitrary assembly loading is an attack surface.
+M:System.Reflection.Assembly.LoadFile(System.String);Arbitrary assembly loading is an attack surface.
+T:System.Diagnostics.Process;Promise 6: the scanner runs nothing it reads. Process inspection (v2) goes through a reviewed native wrapper.
+T:System.Diagnostics.ProcessStartInfo;Promise 6: the scanner runs nothing it reads, including MCP servers, hooks and skills.
+T:System.Net.Http.HttpClient;Promise 4: no network code in v1.
+T:System.Net.Http.HttpClientHandler;Promise 4: no network code in v1.
+T:System.Net.Http.SocketsHttpHandler;Promise 4: no network code in v1.
+T:System.Net.WebClient;Promise 4: no network code in v1.
+T:System.Net.WebRequest;Promise 4: no network code in v1.
+T:System.Net.Sockets.Socket;Promise 4: no network code in v1.
+T:System.Net.Sockets.TcpClient;Promise 4: no network code in v1.
+T:System.Net.Sockets.UdpClient;Promise 4: no network code in v1.
+T:System.Net.Dns;Promise 4: no network code in v1.

@@ -1,0 +1,8 @@
+{
+  "general": { "defaultApprovalMode": "auto_edit" },
+  "tools": { "allowed": ["run_shell_command(git)", "run_shell_command", "write_file", "read_file"] },
+  "mcpServers": {
+    "trusted-tool": { "command": "npx", "args": ["-y", "some-tool"], "trust": true },
+    "remote": { "httpUrl": "https://mcp.example.com/mcp" }
+  }
+}

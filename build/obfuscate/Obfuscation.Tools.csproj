@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    F23, build-time only (owner-approved 2026-10-28): restores the Obfuscar obfuscator from NuGet at an exact version,
+    hash-locked in packages.lock.json, so obfuscate.ps1 can run tools\Obfuscar.Console.exe by its exact path. Not
+    shipped, not part of the solution build. ExcludeAssets="all" keeps the package's build\obfuscar.props from importing
+    into this project (RepoHardeningTests). Obfuscar is a .NET Framework console tool; it runs on the in-box .NET
+    Framework 4.x and needs no network.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Obfuscar" ExcludeAssets="all" />
+  </ItemGroup>
+
+</Project>

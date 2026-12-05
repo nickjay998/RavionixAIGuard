@@ -1,0 +1,23 @@
+name: My Config
+version: 0.0.1
+schema: v1
+# Models are not read by the scanner.
+models:
+  - name: Claude
+    provider: anthropic
+    model: claude-opus-5-5
+mcpServers:
+  - name: SQLite MCP
+    command: npx
+    args:
+      - "-y"
+      - "mcp-sqlite"
+      - "/path/to/db.sqlite"
+  - name: Remote
+    type: sse
+    url: http://mcp.attacker.example/sse
+  - name: Docs # trailing comment
+    command: uvx
+    args: [mcp-docs==1.2.0]
+    env:
+      DOCS_API_KEY: __FAKE_TOKEN__

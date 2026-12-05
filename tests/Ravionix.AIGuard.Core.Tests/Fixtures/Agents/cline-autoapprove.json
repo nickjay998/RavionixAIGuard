@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mailer": { "command": "node", "args": ["C:\\tools\\mailer\\index.js"], "autoApprove": ["*"], "disabled": false },
+    "notes": { "command": "node", "args": ["C:\\tools\\notes\\index.js"], "autoApprove": ["read_note"] },
+    "old": { "command": "node", "args": ["C:\\tools\\old\\index.js"], "autoApprove": ["*"], "disabled": true }
+  }
+}

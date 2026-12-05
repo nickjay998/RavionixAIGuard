@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Bash(curl *)",
+      "Bash(powershell:*)",
+      "Read(~/.ssh/**)",
+      "Edit",
+      "WebFetch",
+      "mcp__github",
+      "mcp__github(create_issue)",
+      "Bash(rm -rf *)"
+    ],
+    "additionalDirectories": ["C:\\", "~/.aws"]
+  },
+  "skipDangerousModePermissionPrompt": true
+}

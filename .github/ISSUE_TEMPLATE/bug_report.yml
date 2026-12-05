@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in AI Guard doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security problem?** Don't file it here. Email security@ravionix.com (see SECURITY.md).
+        Please don't paste real keys, tokens or personal paths. Replace them with made-up values.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `aiguard scan`
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: AI Guard version
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: textarea
+    id: agents
+    attributes:
+      label: Which AI agent or app is involved?
+      description: For example Claude Code, Cursor, VS Code + Copilot, and its version.
